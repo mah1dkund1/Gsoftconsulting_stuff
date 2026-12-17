@@ -103,6 +103,17 @@ The walkthrough shows project/member setup, an optimistic-lock conflict between 
 For a clean start run `alembic downgrade base; alembic upgrade head` first.
 Set `API_URL` if the API is not on `http://localhost:8000`.
 
+### Demo data
+
+```powershell
+python scripts/seed_demo_data.py      # needs the API running and an EMPTY database
+```
+
+Creates 6 users, 4 projects (one archived) with mixed roles, 18 tasks across all statuses and
+priorities (one overdue, two unassigned, one cancelled), and follow-up edits and a deletion so the
+audit log has real history. It uses the HTTP API, so versions and audit entries are genuine.
+To start over: `alembic downgrade base; alembic upgrade head`, then seed again.
+
 ## Project layout
 
 ```
@@ -114,7 +125,7 @@ app/
   services/          Business logic and transactions
   api/deps.py        Dependency providers
   api/v1/            Routers
-scripts/             init_db.sql, demo_tui.py (terminal demo client)
+scripts/             init_db.sql, demo_tui.py (terminal client), seed_demo_data.py
 alembic/             Migrations
 tests/               Async integration tests
 docs/                Architecture and ER diagram
