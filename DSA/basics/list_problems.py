@@ -2,7 +2,6 @@
 
 
 def find_max(items):
-    # doing it manually instead of using max()
     if not items:
         return None
     biggest = items[0]
@@ -13,7 +12,6 @@ def find_max(items):
 
 
 def reverse_list(items):
-    # two pointer approach, swap from both ends
     arr = items.copy()
     left, right = 0, len(arr) - 1
     while left < right:

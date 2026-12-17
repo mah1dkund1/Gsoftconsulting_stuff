@@ -2,7 +2,6 @@ from collections import deque
 
 
 class Stack:
-    # LIFO - last in, first out. A python list works fine as a stack
 
     def __init__(self):
         self.items = []
