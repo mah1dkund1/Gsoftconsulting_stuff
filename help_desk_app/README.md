@@ -247,6 +247,27 @@ uvicorn app.main:create_app --factory --reload
 * A database volume created before Week 3 needs the auth schema once:
   `Get-Content db\migrations\001_users_and_ownership.sql | docker compose exec -T db psql -U postgres -d helpdesk`
 
+### Web front end (React)
+
+A small React app in `frontend/` that uses the API: sign up and log in, create and resolve tickets, and an admin area
+(assign agents, team stats, run intake). Needs Node.js 20+.
+
+```powershell
+docker compose up -d          # API on localhost:8000
+cd frontend
+npm install
+npm run dev                   # open http://localhost:5173
+```
+
+* The dev server forwards `/api/...` to the API (see `frontend/vite.config.js`), so the browser only talks to one origin and
+  the API's CORS setting stays empty. Point it elsewhere with `API_URL`, e.g. `$env:API_URL = 'http://localhost:9000'`.
+* The access token lives in memory only. The refresh token is kept in `sessionStorage`, so a reload keeps you logged in
+  but closing the tab logs you out. A 401 triggers one silent refresh and a retry.
+* Pages: `/login`, `/signup`, `/` (my tickets, or all tickets for an admin), `/tickets/:id`, `/admin` (admins only).
+* Tests for the API client: `npm test`. Production build: `npm run build` (output in `frontend/dist`, not served by the API yet).
+* Admin accounts cannot be created from the UI (signup always makes a member). Use
+  `docker compose exec api python -m app.create_admin you@example.com`.
+
 ### Tests (needs the database running)
 ```powershell
 python -m pytest --cov=app/services --cov-fail-under=80
