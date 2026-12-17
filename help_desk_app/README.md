@@ -235,6 +235,8 @@ Reset the database (deletes its data): `docker compose down -v`
 ### Development on the host (Python 3.11+)
 ```powershell
 docker compose up -d db
+python -m venv .venv          # each project has its own environment
+.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 $env:JWT_SECRET = python -c "import secrets; print(secrets.token_urlsafe(48))"
 uvicorn app.main:create_app --factory --reload
