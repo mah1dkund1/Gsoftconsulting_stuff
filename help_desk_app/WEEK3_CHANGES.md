@@ -139,14 +139,14 @@ help_desk_app/
 
 ## 7. CI (GitHub Actions)
 
-_Deferred for now. The Week 3 acceptance list still asks for it._
+_Done: `.github/workflows/help-desk-ci.yml` at the repo root. Green on `main`; branch protection is still to be set on GitHub._
 
-- [ ] `.github/workflows/ci.yml` on `pull_request` (and push to main)
-- [ ] Postgres as a service container, with the schema loaded before tests
-- [ ] Steps: checkout → setup-python (with pip cache) → install → **lint** (`ruff check`, optionally `ruff format --check`) → **tests with coverage gate**
-- [ ] Add `ruff` config (`pyproject.toml`) and fix existing lint errors
+- [x] `.github/workflows/ci.yml` on `pull_request` (and push to main)
+- [x] Postgres as a service container, with the schema loaded before tests
+- [x] Steps: checkout → setup-python (with pip cache) → install → **lint** (`ruff check`, optionally `ruff format --check`) → **tests with coverage gate**
+- [x] Add `ruff` config (`pyproject.toml`) and fix existing lint errors
 - [ ] Branch protection on `main`: require the CI check, so a PR can't merge red
-- [ ] Optional: a Docker build step to catch Dockerfile breakage
+- [x] Optional: a Docker build step to catch Dockerfile breakage
 
 ---
 
@@ -159,7 +159,7 @@ _Deferred for now. The Week 3 acceptance list still asks for it._
 - [x] Add: env var table, how to run tests and lint, how to run with docker compose
 - [x] Add: OWASP API Top 10 table
 - [x] Link `REFACTOR_NOTES.md`
-- [ ] Add a CI status badge
+- [x] Add a CI status badge
 
 ---
 

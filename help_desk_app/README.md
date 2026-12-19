@@ -1,5 +1,7 @@
 # Help Desk Backend — PostgreSQL & Async Python
 
+[![Help desk CI](https://github.com/mahidAtGsoft/Work/actions/workflows/help-desk-ci.yml/badge.svg)](https://github.com/mahidAtGsoft/Work/actions/workflows/help-desk-ci.yml)
+
 A relational help desk backend built with **PostgreSQL 15 (Docker)** and **async Python (`asyncpg`, `asyncio`)**, focusing on 3NF schema design, query execution plan analysis, atomic transactions, and concurrent multi-channel ticket intake.
 
 ---
