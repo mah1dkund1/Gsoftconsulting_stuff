@@ -1,0 +1,38 @@
+name: Meeting notes CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: meeting_notes_api
+
+jobs:
+  test:
+    name: Meeting notes lint and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: meeting_notes_api/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Tests with coverage gate
+        # the model is faked, so no API key is needed
+        run: python -m pytest --cov=app --cov-fail-under=85
+
+  docker:
+    name: Meeting notes Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build api
