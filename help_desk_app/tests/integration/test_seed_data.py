@@ -1,6 +1,6 @@
+import asyncpg
 import pytest
 import pytest_asyncio
-import asyncpg
 
 from app.core.config import get_settings
 

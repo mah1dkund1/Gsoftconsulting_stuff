@@ -1,6 +1,6 @@
 """In-memory stand-ins for the pool and the user/token repositories (no database needed)."""
 from contextlib import asynccontextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import asyncpg
 
@@ -48,12 +48,12 @@ class FakeTokens:
     async def revoke(self, conn, token_id):
         for r in self.rows.values():
             if r["id"] == token_id:
-                r["revoked_at"] = datetime.now(timezone.utc)
+                r["revoked_at"] = datetime.now(UTC)
 
     async def revoke_all_for_user(self, conn, user_id):
         for r in self.rows.values():
             if r["user_id"] == user_id and r["revoked_at"] is None:
-                r["revoked_at"] = datetime.now(timezone.utc)
+                r["revoked_at"] = datetime.now(UTC)
 
 
 class FakeTicketRepo:
@@ -64,7 +64,7 @@ class FakeTicketRepo:
         tid = len(self.rows) + 1
         self.rows[tid] = {
             "id": tid, "customer_id": customer_id, "agent_id": None, "created_by": created_by,
-            "issue": issue, "status": "open", "created_at": datetime.now(timezone.utc), "resolved_at": None,
+            "issue": issue, "status": "open", "created_at": datetime.now(UTC), "resolved_at": None,
         }
         return tid
 
@@ -89,7 +89,7 @@ class FakeTicketRepo:
         row = self.rows.get(ticket_id)
         if not row or row["status"] == "resolved":
             return None
-        row["status"], row["resolved_at"] = "resolved", datetime.now(timezone.utc)
+        row["status"], row["resolved_at"] = "resolved", datetime.now(UTC)
         return {"id": ticket_id, "agent_id": row["agent_id"], "resolved_at": row["resolved_at"]}
 
     async def team_stats(self, conn):
@@ -102,7 +102,7 @@ class FakeEventRepo:
 
     async def add(self, conn, ticket_id, event_type, agent_id=None, created_at=None):
         self.events.append(
-            {"ticket_id": ticket_id, "event_type": event_type, "agent": "System", "created_at": created_at or datetime.now(timezone.utc)}
+            {"ticket_id": ticket_id, "event_type": event_type, "agent": "System", "created_at": created_at or datetime.now(UTC)}
         )
 
     async def list_for_ticket(self, conn, ticket_id):

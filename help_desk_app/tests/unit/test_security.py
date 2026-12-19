@@ -1,5 +1,5 @@
-from datetime import datetime, timedelta, timezone
 from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
@@ -51,7 +51,7 @@ def test_token_signed_with_other_secret_rejected(settings):
 
 def test_unsigned_alg_none_token_rejected(settings):
     forged = jwt.encode(
-        {"sub": "1", "role": "admin", "type": "access", "exp": datetime.now(timezone.utc) + timedelta(minutes=5)},
+        {"sub": "1", "role": "admin", "type": "access", "exp": datetime.now(UTC) + timedelta(minutes=5)},
         key=None,
         algorithm="none",
     )
@@ -61,7 +61,7 @@ def test_unsigned_alg_none_token_rejected(settings):
 
 def test_non_access_token_type_rejected(settings):
     token = jwt.encode(
-        {"sub": "1", "role": "member", "type": "refresh", "exp": datetime.now(timezone.utc) + timedelta(minutes=5)},
+        {"sub": "1", "role": "member", "type": "refresh", "exp": datetime.now(UTC) + timedelta(minutes=5)},
         settings.jwt_secret,
         algorithm=settings.jwt_algorithm,
     )

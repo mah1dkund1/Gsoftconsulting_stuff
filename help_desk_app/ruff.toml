@@ -1,0 +1,15 @@
+line-length = 130
+target-version = "py312"
+# DSA practice exercises and the Week 1 linked-list file are study code, not part of the service
+extend-exclude = ["dsa_practice", "system.py", "frontend"]
+
+[lint]
+# pycodestyle, pyflakes, import order, modern syntax, likely bugs
+select = ["E", "F", "I", "UP", "B"]
+
+[lint.flake8-bugbear]
+# FastAPI's Depends()/Query()/Path() in argument defaults is the intended style
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path", "app.core.deps.require_role"]
+
+[lint.isort]
+known-first-party = ["app", "tests", "system"]

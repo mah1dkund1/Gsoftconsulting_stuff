@@ -2,7 +2,7 @@
 import hashlib
 import secrets
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 from argon2 import PasswordHasher
@@ -37,7 +37,7 @@ class AccessClaims:
 def create_access_token(user_id: int, role: str, settings: Settings) -> str:
     if not settings.jwt_secret:
         raise RuntimeError("JWT_SECRET is not set")
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {
         "sub": str(user_id),
         "role": role,

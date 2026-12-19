@@ -29,7 +29,7 @@ class IntakeService:
 
         tickets: list[dict] = []
         errors: list[str] = []
-        for fetcher, result in zip(self._fetchers, results):
+        for fetcher, result in zip(self._fetchers, results, strict=True):
             if isinstance(result, Exception):
                 errors.append(f"{fetcher.name}: {result}")
             else:

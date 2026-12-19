@@ -1,6 +1,6 @@
 """Signup, login, refresh-token rotation and access-token authentication."""
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import asyncpg
 
@@ -61,7 +61,7 @@ class AuthService:
         async with self._pool.acquire() as conn:
             async with conn.transaction():
                 row = await self._tokens.get_for_update(conn, token_hash)
-                if not row or row["expires_at"] <= datetime.now(timezone.utc):
+                if not row or row["expires_at"] <= datetime.now(UTC):
                     raise InvalidToken("unknown or expired refresh token")
 
                 if row["revoked_at"] is not None:
@@ -98,7 +98,7 @@ class AuthService:
 
     async def _issue_pair(self, conn: asyncpg.Connection, user_id: int, role: str) -> TokenPair:
         refresh_token = security.generate_refresh_token()
-        expires_at = datetime.now(timezone.utc) + timedelta(days=self._settings.refresh_token_days)
+        expires_at = datetime.now(UTC) + timedelta(days=self._settings.refresh_token_days)
         await self._tokens.insert(conn, user_id, security.hash_refresh_token(refresh_token), expires_at)
         return TokenPair(
             access_token=security.create_access_token(user_id, role, self._settings),

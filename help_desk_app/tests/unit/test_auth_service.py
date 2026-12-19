@@ -1,5 +1,5 @@
 """AuthService with in-memory fakes for the pool and repositories (no database)."""
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -87,7 +87,7 @@ async def test_refresh_token_reuse_revokes_the_whole_family(svc):
 async def test_expired_or_unknown_refresh_token_rejected(svc, tokens):
     await svc.signup("a@example.com", "supersecret1")
     pair = await svc.login("a@example.com", "supersecret1")
-    tokens.rows[security.hash_refresh_token(pair.refresh_token)]["expires_at"] = datetime.now(timezone.utc) - timedelta(seconds=1)
+    tokens.rows[security.hash_refresh_token(pair.refresh_token)]["expires_at"] = datetime.now(UTC) - timedelta(seconds=1)
     with pytest.raises(InvalidToken):
         await svc.refresh(pair.refresh_token)
     with pytest.raises(InvalidToken):
