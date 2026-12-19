@@ -2,7 +2,8 @@
 // Access token: kept in memory only (lost on page reload, which is the safer choice).
 // Refresh token: kept in sessionStorage so a reload can log back in, but it dies with the tab.
 
-const BASE = '/api'
+// dev: the Vite proxy strips /api. Production: the API serves this app, so paths are used as they are.
+const BASE = import.meta.env.DEV ? '/api' : ''
 const REFRESH_KEY = 'helpdesk.refreshToken'
 
 let accessToken = null

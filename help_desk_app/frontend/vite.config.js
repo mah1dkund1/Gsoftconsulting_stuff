@@ -5,7 +5,9 @@ import react from '@vitejs/plugin-react'
 // The browser only ever talks to one origin, so the backend needs no CORS settings.
 const API_TARGET = process.env.API_URL || 'http://127.0.0.1:8000'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  // the production build is served by the API under /app/; the dev server stays at /
+  base: command === 'build' ? '/app/' : '/',
   plugins: [react()],
   server: {
     port: 5173,
@@ -20,4 +22,4 @@ export default defineConfig({
   test: {
     environment: 'node',
   },
-})
+}))

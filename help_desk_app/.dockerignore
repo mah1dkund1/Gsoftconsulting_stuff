@@ -1,4 +1,4 @@
-# the Dockerfile copies only requirements.txt and app/, this keeps junk and secrets out of the context
+# the Dockerfile copies requirements.txt, app/ and frontend/; this keeps junk and secrets out of the context
 .env
 **/__pycache__
 .pytest_cache
@@ -7,4 +7,5 @@
 tests
 db
 *.md
-frontend
+frontend/node_modules
+frontend/dist

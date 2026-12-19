@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -18,9 +19,12 @@ from app.core.errors import (
 )
 from app.core.rate_limit import RateLimiter
 from app.routers import admin, auth, tickets, users
+from app.web import DEFAULT_FRONTEND_DIR, mount_frontend
 
 
-def create_app(settings: Settings | None = None, pool=None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None, pool=None, frontend_dir: Path = DEFAULT_FRONTEND_DIR
+) -> FastAPI:
     """App factory. Tests pass their own settings/pool; production uses env + a real pool."""
     settings = settings or get_settings()
 
@@ -90,4 +94,5 @@ def create_app(settings: Settings | None = None, pool=None) -> FastAPI:
     app.include_router(users.router)
     app.include_router(tickets.router)
     app.include_router(admin.router)
+    mount_frontend(app, frontend_dir)
     return app

@@ -210,7 +210,7 @@ sequenceDiagram
 ```powershell
 docker compose up --build
 ```
-Then open <http://localhost:8000/docs>. The first start creates the schema and seeds 50,000 tickets.
+Then open the web app at <http://localhost:8000/app/> or the API docs at <http://localhost:8000/docs>. The first start creates the schema and seeds 50,000 tickets.
 
 Create the first admin (signup only creates members):
 ```powershell
@@ -264,7 +264,8 @@ npm run dev                   # open http://localhost:5173
 * The access token lives in memory only. The refresh token is kept in `sessionStorage`, so a reload keeps you logged in
   but closing the tab logs you out. A 401 triggers one silent refresh and a retry.
 * Pages: `/login`, `/signup`, `/` (my tickets, or all tickets for an admin), `/tickets/:id`, `/admin` (admins only).
-* Tests for the API client: `npm test`. Production build: `npm run build` (output in `frontend/dist`, not served by the API yet).
+* Tests for the API client: `npm test`. Docker builds the app itself and the API serves it under
+  `/app/`, so the steps above are only needed when changing the front end.
 * Admin accounts cannot be created from the UI (signup always makes a member). Use
   `docker compose exec api python -m app.create_admin you@example.com`.
 
