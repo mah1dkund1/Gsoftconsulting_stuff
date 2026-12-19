@@ -1,0 +1,69 @@
+name: Help desk CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: help_desk_app
+
+jobs:
+  api:
+    name: API lint and tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_PASSWORD: password # throwaway database that only exists during this job
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: help_desk_app/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Tests with coverage gate
+        # the tests create and drop helpdesk_test themselves, from db/schema.sql
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:password@localhost:5432/helpdesk_test
+        run: python -m pytest --cov=app/services --cov-fail-under=80
+
+  frontend:
+    name: Front end tests and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: help_desk_app/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: help_desk_app/frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build api
