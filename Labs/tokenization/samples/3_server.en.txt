@@ -1,0 +1,1 @@
+The server was very slow yesterday because the database had no index on the ticket table. Usman added the index, and pages now load much faster. Someone should keep an eye on it for a few days.

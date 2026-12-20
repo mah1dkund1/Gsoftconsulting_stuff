@@ -1,0 +1,5 @@
+# yesterday: slow queries, there was no index on the ticket table
+db.execute("CREATE INDEX idx_tickets_status ON tickets (status)")
+
+for day in range(3):
+    monitor.check("page load time", day=day)

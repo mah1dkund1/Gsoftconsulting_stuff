@@ -1,0 +1,4 @@
+tasks = [
+    {"title": "Fix login bug", "assignee": "Ahmar", "due": "Friday"},
+    {"title": "Write documentation", "assignee": "Sara", "due": None},
+]

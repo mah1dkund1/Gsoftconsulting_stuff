@@ -1,0 +1,7 @@
+# Week 4 labs
+
+| Lab | Folder | Status |
+|---|---|---|
+| 1. Tokenization: English, Urdu, code | [tokenization](tokenization/) | Done for local tokenizers; Gemini pending a key |
+| 2. Temperature: output variance | | Not started |
+| 3. Benchmark: latency and cost across models | | Not started |
