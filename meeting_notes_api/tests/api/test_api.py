@@ -51,3 +51,17 @@ def test_bad_requests_never_reach_the_model(settings, body):
     with TestClient(create_app(settings, llm=llm)) as client:
         assert client.post("/extract", json=body).status_code == 422
     assert llm.calls == []
+
+
+def test_built_frontend_is_served_without_hiding_the_api(settings, tmp_path):
+    (tmp_path / "index.html").write_text("<h1>page</h1>")
+    with TestClient(create_app(settings, llm=FakeLLM(reply(VALID)), frontend_dir=tmp_path)) as client:
+        assert "page" in client.get("/").text
+        assert client.get("/health").json() == {"status": "ok"}
+        assert client.post("/extract", json={"notes": "n"}).status_code == 200
+
+
+def test_api_works_without_a_built_frontend(settings, tmp_path):
+    with TestClient(create_app(settings, llm=FakeLLM(reply(VALID)), frontend_dir=tmp_path)) as client:
+        assert client.get("/").status_code == 404
+        assert client.get("/health").status_code == 200

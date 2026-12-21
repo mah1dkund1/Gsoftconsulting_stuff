@@ -1,10 +1,12 @@
 """Run: uvicorn app.main:create_app --factory"""
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import Settings
 from app.errors import ExtractionError
@@ -14,8 +16,13 @@ from app.logging_setup import setup_logging
 from app.routers import extract, health
 from app.services.extraction_service import ExtractionService
 
+# where `npm run build` puts the web page
+FRONTEND_DIR = Path(__file__).resolve().parents[1] / "static"
 
-def create_app(settings: Settings | None = None, llm: LLMClient | None = None) -> FastAPI:
+
+def create_app(
+    settings: Settings | None = None, llm: LLMClient | None = None, frontend_dir: Path = FRONTEND_DIR
+) -> FastAPI:
     settings = settings or Settings()
     setup_logging(settings.log_level)
 
@@ -33,5 +40,9 @@ def create_app(settings: Settings | None = None, llm: LLMClient | None = None) -
     @app.exception_handler(ExtractionError)
     async def extraction_error(_: Request, exc: ExtractionError):
         return JSONResponse(status_code=exc.status_code, content={"error": exc.code, "detail": exc.message})
+
+    # mounted last, so it cannot hide an API route. Without a build the API works on its own.
+    if (frontend_dir / "index.html").is_file():
+        app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
 
     return app
