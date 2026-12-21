@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from app.errors import InvalidModelOutput, ProviderError, ProviderTimeout, RateLimited, TransientProviderError
@@ -98,3 +100,12 @@ async def test_every_call_logs_tokens_cost_and_latency_but_no_notes(settings, ca
     assert calls[0]["cost_usd"] == pytest.approx(0.00008)
     assert calls[0]["input_tokens"] == 100 and "latency_ms" in calls[0]
     assert "SECRET-NOTES" not in str([r.__dict__ for r in caplog.records])
+
+
+@pytest.mark.parametrize("text", ["null", "NULL", " Null "])
+async def test_the_text_null_becomes_a_real_null(settings, text):
+    reply_text = json.dumps({"tasks": [{"title": "Fix bug", "assignee": text, "due": text}]})
+    service, llm, _ = make(settings, reply(reply_text))
+    task = (await service.extract("notes")).tasks[0]
+    assert task.assignee is None and task.due is None
+    assert len(llm.calls) == 1  # converted, not re-asked

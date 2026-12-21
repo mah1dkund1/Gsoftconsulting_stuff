@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
 
 NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
@@ -18,6 +18,14 @@ class Task(_Strict):
     title: NonBlank
     assignee: NonBlank | None
     due: NonBlank | None
+
+    @field_validator("assignee", "due", mode="before")
+    @classmethod
+    def _null_text_is_null(cls, value):
+        # small models sometimes write the text "null" instead of JSON null
+        if isinstance(value, str) and value.strip().lower() == "null":
+            return None
+        return value
 
 
 class ExtractionResult(_Strict):
