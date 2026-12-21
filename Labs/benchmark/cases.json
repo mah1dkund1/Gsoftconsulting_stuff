@@ -1,0 +1,14 @@
+[
+  {
+    "notes": "ok so ahmar you take the login bug, needs to be done by friday. and sara can you do the docs whenever you're free",
+    "assignees": ["Ahmar", "Sara"]
+  },
+  {
+    "notes": "someone needs to renew the SSL certificate before March 3. Bilal will email the client. and maybe ahmar can look at the slow dashboard when there's time.",
+    "assignees": [null, "Bilal", "Ahmar"]
+  },
+  {
+    "notes": "we talked about lunch options and the weather, nothing to action",
+    "assignees": []
+  }
+]

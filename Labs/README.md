@@ -4,4 +4,4 @@
 |---|---|---|
 | 1. Tokenization: English, Urdu, code | [tokenization](tokenization/) | Done for local tokenizers; Gemini pending a key |
 | 2. Temperature: output variance | [temperature](temperature/) | Done with local Llama |
-| 3. Benchmark: latency and cost across models | | Not started |
+| 3. Benchmark: latency and cost across models | [benchmark](benchmark/) | Done for two local models; Gemini pending a key |

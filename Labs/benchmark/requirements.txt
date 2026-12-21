@@ -1,0 +1,1 @@
+-r ../../meeting_notes_api/requirements.txt
