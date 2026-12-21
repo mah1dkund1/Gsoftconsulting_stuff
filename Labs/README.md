@@ -1,5 +1,7 @@
 # Week 4 labs
 
+The one-page summary of all three is [REPORT.md](REPORT.md).
+
 | Lab | Folder | Status |
 |---|---|---|
 | 1. Tokenization: English, Urdu, code | [tokenization](tokenization/) | Done for local tokenizers; Gemini pending a key |
