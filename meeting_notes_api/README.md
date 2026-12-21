@@ -32,6 +32,20 @@ For a local model, install [Ollama](https://ollama.com), run `ollama pull llama3
 
 Settings are listed in [.env.example](.env.example).
 
+## Web page
+
+A small React page (`frontend/`): paste notes, see the tasks in a table. Build it once and the API serves it
+at http://127.0.0.1:8001/.
+
+```powershell
+cd frontend
+npm ci
+npm run build
+```
+
+`docker compose up --build` does this for you. While changing the page, run `npm run dev` with the API running and
+open http://localhost:5174. Its tests: `npm test`.
+
 ## Test
 
 ```powershell

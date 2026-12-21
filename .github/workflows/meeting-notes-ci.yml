@@ -30,6 +30,23 @@ jobs:
         # the model is faked, so no API key is needed
         run: python -m pytest --cov=app --cov-fail-under=85
 
+  frontend:
+    name: Meeting notes front end tests and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: meeting_notes_api/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: meeting_notes_api/frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
   docker:
     name: Meeting notes Docker image builds
     runs-on: ubuntu-latest

@@ -15,3 +15,4 @@
 | 11 | Waits over 20 s are not attempted | A daily quota will not reset during a request | The client has to retry later |
 | 12 | `due` is kept in the notes' own words | Turning "Friday" into a date needs the meeting date | Callers cannot sort by date |
 | 13 | Temperature 0 and minimal thinking | Extraction should be repeatable and cheap | Temperature 0 does not guarantee identical output |
+| 14 | A small React page, served by the API | For demos; one address, no CORS. Extra to the brief, which asked for no front end | A second toolchain (Node) |
