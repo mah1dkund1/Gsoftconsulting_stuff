@@ -18,7 +18,7 @@ Rules for this lab:
 - [x] **1. One raw call.** Send the question plus the `search_tasks` schema to Ollama's `/api/chat` and print the raw reply.
   - Sees: the model replies with a tool request, not an answer.
   - Concept: what a tool schema and a `tool_calls` reply look like.
-- [ ] **2. Run the tool once.** Add the hardcoded task list and `search_tasks`. Read the request, run it, send the result back, print the final answer.
+- [x] **2. Run the tool once.** Add the hardcoded task list and `search_tasks`. Read the request, run it, send the result back, print the final answer.
   - Sees: the first complete trip from question to answer.
   - Concept: the `tool` message role, and why the whole conversation is sent again.
 - [ ] **3. Validate arguments.** A Pydantic model for the tool's input, checked before the function runs.
