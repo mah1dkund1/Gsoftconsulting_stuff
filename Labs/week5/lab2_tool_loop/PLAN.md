@@ -21,7 +21,7 @@ Rules for this lab:
 - [x] **2. Run the tool once.** Add the hardcoded task list and `search_tasks`. Read the request, run it, send the result back, print the final answer.
   - Sees: the first complete trip from question to answer.
   - Concept: the `tool` message role, and why the whole conversation is sent again.
-- [ ] **3. Validate arguments.** A Pydantic model for the tool's input, checked before the function runs.
+- [x] **3. Validate arguments.** A Pydantic model for the tool's input, checked before the function runs.
   - Sees: a bad call is rejected with a readable error.
   - Concept: the model's output is untrusted input.
 - [ ] **4. The loop.** Wrap steps 1 to 3 in a `while` with a maximum step count. Handle several tool calls in one reply.

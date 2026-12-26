@@ -6,8 +6,10 @@ Needs Ollama running with llama3.2:3b.
 
 import json
 import os
+from typing import Annotated
 
 import httpx
+from pydantic import BaseModel, ConfigDict, StringConstraints, ValidationError
 
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
@@ -38,6 +40,13 @@ TASKS = [
 ]
 
 
+class SearchTasksArgs(BaseModel):
+    """What a valid call to search_tasks looks like. The model's arguments must pass this first."""
+
+    model_config = ConfigDict(extra="forbid")  # a key we did not ask for is an error
+    assignee: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
 def search_tasks(assignee: str) -> list[dict]:
     """The real tool: an ordinary function, no AI in it."""
     return [task for task in TASKS if task["assignee"].lower() == assignee.lower()]
@@ -62,7 +71,13 @@ if __name__ == "__main__":
     print("model asked for:", call["name"], call["arguments"])
 
     # 2. run the tool ourselves and put its result in the conversation
-    result = search_tasks(**call["arguments"])
+    try:
+        args = SearchTasksArgs.model_validate(call["arguments"])
+    except ValidationError as error:
+        print("rejected the call, the arguments are not valid:")
+        print(error)
+        raise SystemExit(1)  # step 5 will send this error back to the model instead of stopping
+    result = search_tasks(args.assignee)
     print("tool returned:", result)
     messages.append({"role": "tool", "tool_name": call["name"], "content": json.dumps(result)})
 
