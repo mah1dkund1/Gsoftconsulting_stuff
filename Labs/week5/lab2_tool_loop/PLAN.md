@@ -15,7 +15,7 @@ Rules for this lab:
 - [x] **0. Setup.** Venv, `requirements.txt` (httpx, pydantic). Read the Ollama URL and model from environment variables with defaults.
   - Sees: nothing runs yet.
   - Concept: an independent lab, no imports from Week 4.
-- [ ] **1. One raw call.** Send the question plus the `search_tasks` schema to Ollama's `/api/chat` and print the raw reply.
+- [x] **1. One raw call.** Send the question plus the `search_tasks` schema to Ollama's `/api/chat` and print the raw reply.
   - Sees: the model replies with a tool request, not an answer.
   - Concept: what a tool schema and a `tool_calls` reply look like.
 - [ ] **2. Run the tool once.** Add the hardcoded task list and `search_tasks`. Read the request, run it, send the result back, print the final answer.
