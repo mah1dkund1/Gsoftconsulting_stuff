@@ -7,6 +7,7 @@ Needs Ollama running with llama3.2:3b.
 import json
 import os
 import sys
+import time
 from typing import Annotated
 
 import httpx
@@ -86,30 +87,46 @@ def chat(messages: list[dict], tools: list[dict]) -> dict:
 
 
 def run(question: str, max_steps: int = MAX_STEPS) -> str:
-    """The tool loop. Returns the model's final answer."""
+    """The tool loop. Returns the model's final answer and prints a trace of every step."""
     messages = [{"role": "user", "content": question}]
+    model_calls = seconds = tokens_in = tokens_out = 0
 
-    for step in range(1, max_steps + 1):
-        # ask the model, and keep its reply in the conversation
-        reply = chat(messages, [SEARCH_TASKS_TOOL])
-        message = reply["message"]
-        messages.append(message)
+    try:
+        for step in range(1, max_steps + 1):
+            # ask the model, and keep its reply in the conversation
+            started = time.perf_counter()
+            reply = chat(messages, [SEARCH_TASKS_TOOL])
+            took = time.perf_counter() - started
+            message = reply["message"]
+            messages.append(message)
 
-        # a reply is either words (the final answer) or a list of tool requests
-        tool_calls = message.get("tool_calls")
-        if not tool_calls:
-            print(f"step {step}: the model answered")
-            return message["content"]
+            # the token counts are what Ollama reports for this call
+            model_calls += 1
+            seconds += took
+            tokens_in += reply.get("prompt_eval_count", 0)
+            tokens_out += reply.get("eval_count", 0)
+            print(
+                f"step {step}: model call, {took:.1f} s, "
+                f"{reply.get('prompt_eval_count', 0)} tokens in, {reply.get('eval_count', 0)} out"
+            )
 
-        # run every request in the list, then ask the model again
-        for tool_call in tool_calls:
-            call = tool_call["function"]
-            print(f"step {step}: the model asked for {call['name']} {call['arguments']}")
-            outcome = run_tool(call["name"], call["arguments"])
-            print(f"step {step}: the tool returned {outcome}")
-            messages.append({"role": "tool", "tool_name": call["name"], "content": json.dumps(outcome)})
+            # a reply is either words (the final answer) or a list of tool requests
+            tool_calls = message.get("tool_calls")
+            if not tool_calls:
+                print(f"step {step}: the model answered")
+                return message["content"]
 
-    raise RuntimeError(f"no final answer after {max_steps} steps")
+            # run every request in the list, then ask the model again
+            for tool_call in tool_calls:
+                call = tool_call["function"]
+                print(f"step {step}: the model asked for {call['name']} {call['arguments']}")
+                outcome = run_tool(call["name"], call["arguments"])
+                print(f"step {step}: the tool returned {outcome}")
+                messages.append({"role": "tool", "tool_name": call["name"], "content": json.dumps(outcome)})
+
+        raise RuntimeError(f"no final answer after {max_steps} steps")
+    finally:
+        print(f"total: {model_calls} model calls, {seconds:.1f} s, {tokens_in} tokens in, {tokens_out} out")
 
 
 if __name__ == "__main__":

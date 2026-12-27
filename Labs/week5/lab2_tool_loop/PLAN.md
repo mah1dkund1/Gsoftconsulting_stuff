@@ -30,7 +30,7 @@ Rules for this lab:
 - [x] **5. Errors go back to the model.** Unknown tool, invalid arguments and a tool that raises are each returned as a tool result so the model can recover.
   - Sees: failures that do not crash the script.
   - Concept: returning errors as data.
-- [ ] **6. Step trace.** For every step print what the model asked for, what the tool returned and the tokens used.
+- [x] **6. Step trace.** For every step print what the model asked for, what the tool returned and the tokens used.
   - Sees: a readable end-to-end trace.
   - Concept: reading a request's whole life.
 - [ ] **7. Try to break it.** Run a set of prompts against `llama3.2:3b`: a missing assignee, a misspelled name, a question that needs no tool.
