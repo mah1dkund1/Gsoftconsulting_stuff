@@ -33,15 +33,15 @@ Rules for this lab:
 - [x] **6. Step trace.** For every step print what the model asked for, what the tool returned and the tokens used.
   - Sees: a readable end-to-end trace.
   - Concept: reading a request's whole life.
-- [ ] **7. Try to break it.** Run a set of prompts against `llama3.2:3b`: a missing assignee, a misspelled name, a question that needs no tool.
+- [x] **7. Try to break it.** Run a set of prompts against `llama3.2:3b`: a missing assignee, a misspelled name, a question that needs no tool.
   - Sees: a short list of what the 3b model gets wrong.
   - Concept: deciding whether the errors are too serious. If they are, move on to something better.
 
 ## After the build
 
 - [ ] Quiz, one question at a time, on the loop. On Friday you explain it without notes and modify it without AI.
-- [ ] Short README with how to run the script, once the code settles.
-- [ ] AI-assistance note kept up to date for the PR disclosure (where it lives is still to be decided).
+- [x] Short README with how to run the script, once the code settles.
+- [x] AI-assistance note for the PR disclosure: `AI_LOG.md` in this folder.
 
 ## What this lab leaves out
 
@@ -54,5 +54,5 @@ No database, no second or third tool, no prompt versioning, no 20-case test set 
 
 ## Open questions
 
-- [ ] Where the AI-assistance note lives: a file such as `Labs/week5/AI_LOG.md`, or only in the chat.
+- [x] Where the AI-assistance note lives: `AI_LOG.md` in this folder.
 - [ ] Supervisor confirmation: a small database instead of the Week 3 API for the real Week 5 project.
