@@ -6,6 +6,7 @@ Needs Ollama running with llama3.2:3b.
 
 import json
 import os
+import sys
 from typing import Annotated
 
 import httpx
@@ -14,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, StringConstraints, ValidationError
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
 TIMEOUT_SECONDS = 180  # a 3b model on a CPU can be slow
+MAX_STEPS = 5  # one step is one call to the model
 
 # What we tell the model about the tool. The model never runs it, it can only ask for it.
 SEARCH_TASKS_TOOL = {
@@ -60,27 +62,39 @@ def chat(messages: list[dict], tools: list[dict]) -> dict:
     return response.json()
 
 
+def run(question: str, max_steps: int = MAX_STEPS) -> str:
+    """The tool loop. Returns the model's final answer."""
+    messages = [{"role": "user", "content": question}]
+
+    for step in range(1, max_steps + 1):
+        # ask the model, and keep its reply in the conversation
+        reply = chat(messages, [SEARCH_TASKS_TOOL])
+        message = reply["message"]
+        messages.append(message)
+
+        # a reply is either words (the final answer) or a list of tool requests
+        tool_calls = message.get("tool_calls")
+        if not tool_calls:
+            print(f"step {step}: the model answered")
+            return message["content"]
+
+        # run every request in the list, then ask the model again
+        for tool_call in tool_calls:
+            call = tool_call["function"]
+            print(f"step {step}: the model asked for {call['name']} {call['arguments']}")
+            try:
+                args = SearchTasksArgs.model_validate(call["arguments"])
+            except ValidationError as error:
+                print("rejected the call, the arguments are not valid:")
+                print(error)
+                raise SystemExit(1)  # step 5 will send this error back to the model instead of stopping
+            result = search_tasks(args.assignee)
+            print(f"step {step}: the tool returned {result}")
+            messages.append({"role": "tool", "tool_name": call["name"], "content": json.dumps(result)})
+
+    raise RuntimeError(f"no final answer after {max_steps} steps")
+
+
 if __name__ == "__main__":
-    messages = [{"role": "user", "content": "What tasks does Sara have?"}]
-
-    # 1. ask: the model replies with a request for a tool
-    reply = chat(messages, [SEARCH_TASKS_TOOL])
-    assistant_message = reply["message"]
-    messages.append(assistant_message)
-    call = assistant_message["tool_calls"][0]["function"]  # step 2 only handles the first request
-    print("model asked for:", call["name"], call["arguments"])
-
-    # 2. run the tool ourselves and put its result in the conversation
-    try:
-        args = SearchTasksArgs.model_validate(call["arguments"])
-    except ValidationError as error:
-        print("rejected the call, the arguments are not valid:")
-        print(error)
-        raise SystemExit(1)  # step 5 will send this error back to the model instead of stopping
-    result = search_tasks(args.assignee)
-    print("tool returned:", result)
-    messages.append({"role": "tool", "tool_name": call["name"], "content": json.dumps(result)})
-
-    # 3. ask again with the whole conversation: now the model can answer in words
-    final = chat(messages, [SEARCH_TASKS_TOOL])
-    print("final answer:", final["message"]["content"])
+    question = " ".join(sys.argv[1:]) or "What tasks does Sara have?"
+    print("final answer:", run(question))

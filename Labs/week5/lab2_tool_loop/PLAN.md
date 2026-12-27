@@ -24,7 +24,7 @@ Rules for this lab:
 - [x] **3. Validate arguments.** A Pydantic model for the tool's input, checked before the function runs.
   - Sees: a bad call is rejected with a readable error.
   - Concept: the model's output is untrusted input.
-- [ ] **4. The loop.** Wrap steps 1 to 3 in a `while` with a maximum step count. Handle several tool calls in one reply.
+- [x] **4. The loop.** Wrap steps 1 to 3 in a `while` with a maximum step count. Handle several tool calls in one reply.
   - Sees: the same behaviour, now able to chain calls.
   - Concept: the stop conditions are a final answer or the step limit.
 - [ ] **5. Errors go back to the model.** Unknown tool, invalid arguments and a tool that raises are each returned as a tool result so the model can recover.
