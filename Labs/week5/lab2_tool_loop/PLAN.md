@@ -27,7 +27,7 @@ Rules for this lab:
 - [x] **4. The loop.** Wrap steps 1 to 3 in a `while` with a maximum step count. Handle several tool calls in one reply.
   - Sees: the same behaviour, now able to chain calls.
   - Concept: the stop conditions are a final answer or the step limit.
-- [ ] **5. Errors go back to the model.** Unknown tool, invalid arguments and a tool that raises are each returned as a tool result so the model can recover.
+- [x] **5. Errors go back to the model.** Unknown tool, invalid arguments and a tool that raises are each returned as a tool result so the model can recover.
   - Sees: failures that do not crash the script.
   - Concept: returning errors as data.
 - [ ] **6. Step trace.** For every step print what the model asked for, what the tool returned and the tokens used.

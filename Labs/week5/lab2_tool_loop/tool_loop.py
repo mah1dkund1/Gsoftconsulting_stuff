@@ -54,6 +54,29 @@ def search_tasks(assignee: str) -> list[dict]:
     return [task for task in TASKS if task["assignee"].lower() == assignee.lower()]
 
 
+# tool name -> (the arguments it accepts, the function that runs it)
+TOOLS = {"search_tasks": (SearchTasksArgs, search_tasks)}
+
+
+def run_tool(name: str, arguments: dict) -> dict:
+    """Run one tool request. It never raises: a problem comes back as {"error": ...} for the model to read."""
+    if name not in TOOLS:
+        return {"error": f"unknown tool {name!r}. The tools are: {', '.join(TOOLS)}"}
+    arguments_model, function = TOOLS[name]
+    try:
+        args = arguments_model.model_validate(arguments)
+    except ValidationError as error:
+        problems = "; ".join(
+            f"{'.'.join(map(str, e['loc'])) or 'arguments'}: {e['msg']}"
+            for e in error.errors(include_input=False, include_url=False)
+        )
+        return {"error": f"invalid arguments: {problems}. Call the tool again with valid arguments."}
+    try:
+        return {"result": function(**args.model_dump())}
+    except Exception as error:  # a tool can fail in any way, and the loop must survive it
+        return {"error": f"the tool failed: {type(error).__name__}: {error}"}
+
+
 def chat(messages: list[dict], tools: list[dict]) -> dict:
     """One call to the model. Returns Ollama's whole reply."""
     body = {"model": OLLAMA_MODEL, "messages": messages, "tools": tools, "stream": False}
@@ -82,15 +105,9 @@ def run(question: str, max_steps: int = MAX_STEPS) -> str:
         for tool_call in tool_calls:
             call = tool_call["function"]
             print(f"step {step}: the model asked for {call['name']} {call['arguments']}")
-            try:
-                args = SearchTasksArgs.model_validate(call["arguments"])
-            except ValidationError as error:
-                print("rejected the call, the arguments are not valid:")
-                print(error)
-                raise SystemExit(1)  # step 5 will send this error back to the model instead of stopping
-            result = search_tasks(args.assignee)
-            print(f"step {step}: the tool returned {result}")
-            messages.append({"role": "tool", "tool_name": call["name"], "content": json.dumps(result)})
+            outcome = run_tool(call["name"], call["arguments"])
+            print(f"step {step}: the tool returned {outcome}")
+            messages.append({"role": "tool", "tool_name": call["name"], "content": json.dumps(outcome)})
 
     raise RuntimeError(f"no final answer after {max_steps} steps")
 
