@@ -16,7 +16,7 @@ Rules for this lab:
 - [x] **1. Setup and the copied assistant.** Own folder, venv and requirements. `assistant.py` is Lab 2's loop with one change: `run` takes a `system_prompt` (empty means no system message) and prints its trace only when asked.
   - Sees: the same behaviour as Lab 2, and a system message changing the model's answer.
   - Concept: the system message is the standing instruction, and the thing this lab varies.
-- [ ] **2. The test set.** Cases with checks, written before any prompt change. Starts from the 12 questions in Lab 2's `break_it.py`, with a pass rule for each.
+- [x] **2. The test set.** Cases with checks, written before any prompt change. Starts from the 12 questions in Lab 2's `break_it.py`, with a pass rule for each.
   - Sees: a list of cases and what passing means.
   - Concept: decide what "right" means before measuring.
 - [ ] **3. Baseline (v0).** No system prompt. Measure the pass rate, 3 runs per case. This is the number to beat.
