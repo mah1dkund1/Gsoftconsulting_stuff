@@ -34,6 +34,7 @@ An assistant that answers in plain language and acts on a small task database th
 - Temperature 0, because an assistant that changes data should not be random. This differs from Labs 1 and 2, which used the default.
 - Cases are graded by the final state of the database and the tools called, not only by words in the answer. A rejected call is counted, but a case is judged by its outcome.
 - When a tool fails unexpectedly the model is told only that it failed. The details go to the log, because raw exception text can leak internals (a point from Lab 3).
+- The final prompt version is chosen by a rule fixed before the versions were run: fewest wrong writes, then the highest pass rate on the tuning cases, then the earlier version. The held-back cases are run once, for the baseline and the final version only.
 - No guard against writes yet (such as asking for confirmation). The baseline will show whether one is needed.
 
 ## What this leaves out
