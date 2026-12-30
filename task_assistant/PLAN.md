@@ -14,7 +14,7 @@ An assistant that answers in plain language and acts on a small task database th
 ## Steps
 
 - [x] **1. Database.** SQLite, one table, parameterised SQL only, with tests.
-- [ ] **2. Tools.** Search, create and mark done, each with a validated arguments model, errors the model can read, and tests. No model needed.
+- [x] **2. Tools.** Search, create and mark done, each with a validated arguments model, errors the model can read, and tests. No model needed.
 - [ ] **3. The loop.** The Lab 2 loop on the three tools, a command-line entry point, and tests with a fake model.
 - [ ] **4. Prompts as versioned files.** `prompts/v0.txt` and so on, and a loader.
 - [ ] **5. The 20 cases.** 14 for tuning and 6 held back, graded by what happened in the database, with a tested grader.
