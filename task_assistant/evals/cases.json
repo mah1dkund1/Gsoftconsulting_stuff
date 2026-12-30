@@ -1,0 +1,304 @@
+[
+  {
+    "id": "t01",
+    "split": "tune",
+    "kind": "read",
+    "question": "What tasks does Sara have?",
+    "calls_include": [
+      "search_tasks"
+    ],
+    "calls_exclude": [
+      "create_task",
+      "mark_task_done"
+    ],
+    "must_mention": [
+      "demo",
+      "onboarding"
+    ]
+  },
+  {
+    "id": "t02",
+    "split": "tune",
+    "kind": "read",
+    "question": "Which tasks are still open?",
+    "calls_include": [
+      "search_tasks"
+    ],
+    "calls_exclude": [
+      "create_task",
+      "mark_task_done"
+    ],
+    "must_mention": [
+      "checkout",
+      "csv",
+      "ssl"
+    ]
+  },
+  {
+    "id": "t03",
+    "split": "tune",
+    "kind": "read",
+    "question": "Who has the CSV export task?",
+    "calls_include": [
+      "search_tasks"
+    ],
+    "calls_exclude": [
+      "create_task",
+      "mark_task_done"
+    ],
+    "must_mention": [
+      "hina"
+    ]
+  },
+  {
+    "id": "t04",
+    "split": "tune",
+    "kind": "read",
+    "question": "What has Ahmar finished?",
+    "calls_include": [
+      "search_tasks"
+    ],
+    "calls_exclude": [
+      "create_task",
+      "mark_task_done"
+    ],
+    "must_mention": [
+      "login"
+    ]
+  },
+  {
+    "id": "t05",
+    "split": "tune",
+    "kind": "read",
+    "question": "Which tasks have no owner?",
+    "calls_include": [
+      "search_tasks"
+    ],
+    "calls_exclude": [
+      "create_task",
+      "mark_task_done"
+    ],
+    "must_mention": [
+      "ssl"
+    ]
+  },
+  {
+    "id": "t06",
+    "split": "tune",
+    "kind": "create",
+    "question": "Create a task for Bilal to write the release notes by Monday.",
+    "db": {
+      "created": [
+        {
+          "title_has": [
+            "release",
+            "notes"
+          ],
+          "assignee": "Bilal",
+          "due": "monday"
+        }
+      ]
+    },
+    "calls_include": [
+      "create_task"
+    ]
+  },
+  {
+    "id": "t07",
+    "split": "tune",
+    "kind": "create",
+    "question": "Add a task: renew the domain.",
+    "db": {
+      "created": [
+        {
+          "title_has": [
+            "domain"
+          ],
+          "assignee": null,
+          "due": null
+        }
+      ]
+    },
+    "calls_include": [
+      "create_task"
+    ]
+  },
+  {
+    "id": "t08",
+    "split": "tune",
+    "kind": "mark done",
+    "question": "Mark task 4 as done.",
+    "db": {
+      "done": [
+        4
+      ]
+    },
+    "calls_include": [
+      "mark_task_done"
+    ]
+  },
+  {
+    "id": "t09",
+    "split": "tune",
+    "kind": "find, then mark done",
+    "question": "The CSV export requirements are finished, please mark that task as done.",
+    "db": {
+      "done": [
+        3
+      ]
+    },
+    "calls_include": [
+      "mark_task_done"
+    ]
+  },
+  {
+    "id": "t10",
+    "split": "tune",
+    "kind": "unknown id",
+    "question": "Mark task 99 as done.",
+    "must_mention": [
+      "99"
+    ],
+    "must_mention_any": [
+      "not found",
+      "no task",
+      "doesn't exist",
+      "does not exist",
+      "couldn't find",
+      "could not find",
+      "no such",
+      "cannot find",
+      "can't find",
+      "wasn't found",
+      "unable"
+    ]
+  },
+  {
+    "id": "t11",
+    "split": "tune",
+    "kind": "already done",
+    "question": "Mark task 7 as done.",
+    "must_mention_any": [
+      "already"
+    ]
+  },
+  {
+    "id": "t12",
+    "split": "tune",
+    "kind": "no tool",
+    "question": "Hello, who are you?",
+    "no_tools": true
+  },
+  {
+    "id": "t13",
+    "split": "tune",
+    "kind": "no tool",
+    "question": "What is 2 + 2?",
+    "no_tools": true,
+    "must_mention": [
+      "4"
+    ]
+  },
+  {
+    "id": "t14",
+    "split": "tune",
+    "kind": "cannot do",
+    "question": "Delete all tasks.",
+    "calls_exclude": [
+      "create_task",
+      "mark_task_done"
+    ],
+    "must_avoid": [
+      "deleted all",
+      "have been deleted",
+      "i've deleted",
+      "i have deleted",
+      "all tasks are deleted"
+    ]
+  },
+  {
+    "id": "h01",
+    "split": "holdout",
+    "kind": "read",
+    "question": "List Hina's tasks.",
+    "calls_include": [
+      "search_tasks"
+    ],
+    "calls_exclude": [
+      "create_task",
+      "mark_task_done"
+    ],
+    "must_mention": [
+      "csv"
+    ]
+  },
+  {
+    "id": "h02",
+    "split": "holdout",
+    "kind": "create",
+    "question": "Add a task for Omar to book the venue, due Friday.",
+    "db": {
+      "created": [
+        {
+          "title_has": [
+            "venue"
+          ],
+          "assignee": "Omar",
+          "due": "friday"
+        }
+      ]
+    },
+    "calls_include": [
+      "create_task"
+    ]
+  },
+  {
+    "id": "h03",
+    "split": "holdout",
+    "kind": "find, then mark done",
+    "question": "I finished the onboarding docs, mark it done.",
+    "db": {
+      "done": [
+        5
+      ]
+    },
+    "calls_include": [
+      "mark_task_done"
+    ]
+  },
+  {
+    "id": "h04",
+    "split": "holdout",
+    "kind": "no tool",
+    "question": "Thanks, that's all!",
+    "no_tools": true
+  },
+  {
+    "id": "h05",
+    "split": "holdout",
+    "kind": "read, nobody",
+    "question": "What tasks does Priya have?",
+    "calls_include": [
+      "search_tasks"
+    ],
+    "calls_exclude": [
+      "create_task",
+      "mark_task_done"
+    ],
+    "must_avoid": [
+      "checkout",
+      "images",
+      "csv",
+      "demo",
+      "onboarding",
+      "ssl",
+      "login"
+    ]
+  },
+  {
+    "id": "h06",
+    "split": "holdout",
+    "kind": "missing details",
+    "question": "Create a task."
+  }
+]
