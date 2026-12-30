@@ -19,23 +19,23 @@ Rules for this lab:
 - [x] **2. The test set.** Cases with checks, written before any prompt change. Starts from the 12 questions in Lab 2's `break_it.py`, with a pass rule for each.
   - Sees: a list of cases and what passing means.
   - Concept: decide what "right" means before measuring.
-- [ ] **3. Baseline (v0).** No system prompt. Measure the pass rate, 3 runs per case. This is the number to beat.
+- [x] **3. Baseline (v0).** No system prompt. Measure the pass rate, 3 runs per case. This is the number to beat.
   - Sees: the starting pass rate.
   - Concept: a baseline.
-- [ ] **4. Prompts as versioned files.** `prompts/v1.txt`, `v2.txt` and so on, and a runner that takes a version and reports its pass rate.
+- [x] **4. Prompts as versioned files.** `prompts/v1.txt`, `v2.txt` and so on, and a runner that takes a version and reports its pass rate.
   - Sees: one command per version.
   - Concept: prompts are files with a history, not strings in code.
-- [ ] **5. Iterate.** One change per version, re-run, record in a table: version, what changed, pass rate. Versions that hurt stay in the table.
+- [x] **5. Iterate.** One change per version, re-run, record in a table: version, what changed, pass rate. Versions that hurt stay in the table.
   - Sees: which changes help and which do not.
   - Concept: change one thing at a time.
-- [ ] **6. Write-up.** What helped, what did not, and a check on cases that were not used while tuning, so the final score is not flattering.
+- [x] **6. Write-up.** What helped, what did not, and a check on cases that were not used while tuning, so the final score is not flattering.
   - Sees: a README with the table and an honest conclusion.
   - Concept: tuning on the cases you grade on overstates the result.
 
 ## After the build
 
-- [ ] README with how to run it and the results table.
-- [ ] AI-assistance note (`AI_LOG.md`).
+- [x] README with how to run it and the results table.
+- [x] AI-assistance note (`AI_LOG.md`).
 - [ ] Quiz, one question at a time.
 
 ## What this lab leaves out

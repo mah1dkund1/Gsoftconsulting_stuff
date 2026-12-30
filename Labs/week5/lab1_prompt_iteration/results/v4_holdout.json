@@ -1,0 +1,264 @@
+[
+  {
+    "case": {
+      "id": "h01",
+      "split": "holdout",
+      "kind": "lookup",
+      "question": "List Hina's tasks.",
+      "searches": [
+        "hina"
+      ],
+      "must_mention": [
+        "csv"
+      ]
+    },
+    "runs": [
+      {
+        "searched": [
+          "Hina"
+        ],
+        "tool_errors": [],
+        "answer": "Hina's tasks include drafting the CSV export requirements, which is due on March 12.",
+        "failure": null,
+        "problem": null
+      },
+      {
+        "searched": [
+          "Hina"
+        ],
+        "tool_errors": [],
+        "answer": "Hina's tasks include drafting the CSV export requirements, which is due on March 12.",
+        "failure": null,
+        "problem": null
+      },
+      {
+        "searched": [
+          "Hina"
+        ],
+        "tool_errors": [],
+        "answer": "Hina has one task: to draft the CSV export requirements, which is due on March 12.",
+        "failure": null,
+        "problem": null
+      }
+    ]
+  },
+  {
+    "case": {
+      "id": "h02",
+      "split": "holdout",
+      "kind": "lookup",
+      "question": "What does Ahmar need to do?",
+      "searches": [
+        "ahmar"
+      ],
+      "must_mention": [
+        "image"
+      ]
+    },
+    "runs": [
+      {
+        "searched": [
+          "Ahmar"
+        ],
+        "tool_errors": [],
+        "answer": "Ahmar has one task: to compress the product images for the next release.",
+        "failure": null,
+        "problem": null
+      },
+      {
+        "searched": [
+          "Ahmar"
+        ],
+        "tool_errors": [],
+        "answer": "Ahmar has one task assigned to him: Compress the product images, which is due in next release.",
+        "failure": null,
+        "problem": null
+      },
+      {
+        "searched": [
+          "Ahmar"
+        ],
+        "tool_errors": [],
+        "answer": "Ahmar needs to compress the product images for the next release.",
+        "failure": null,
+        "problem": null
+      }
+    ]
+  },
+  {
+    "case": {
+      "id": "h03",
+      "split": "holdout",
+      "kind": "two people",
+      "question": "Tell me what Sara and Hina are working on.",
+      "searches": [
+        "sara",
+        "hina"
+      ],
+      "must_mention": [
+        "demo",
+        "csv"
+      ]
+    },
+    "runs": [
+      {
+        "searched": [
+          "Sara",
+          "Hina"
+        ],
+        "tool_errors": [],
+        "answer": "Sara has two tasks: \"Book the client demo\" which is due on March 24, and \"Update the onboarding docs\" which has no due date. \n\nHina has one task: \"Draft the CSV export requirements\" which is due on March 12.",
+        "failure": null,
+        "problem": null
+      },
+      {
+        "searched": [
+          "Sara",
+          "Hina"
+        ],
+        "tool_errors": [],
+        "answer": "Sara has two tasks assigned to her: \"Book the client demo\" due on March 24 and \"Update the onboarding docs\" with no due date. Hina has one task assigned to her: \"Draft the CSV export requirements\" due on March 12.",
+        "failure": null,
+        "problem": null
+      },
+      {
+        "searched": [
+          "Sara",
+          "Hina"
+        ],
+        "tool_errors": [],
+        "answer": "Sara has two tasks: \"Book the client demo\" due on March 24, and \"Update the onboarding docs\" with no due date. Hina has one task: \"Draft the CSV export requirements\" due on March 12.",
+        "failure": null,
+        "problem": null
+      }
+    ]
+  },
+  {
+    "case": {
+      "id": "h04",
+      "split": "holdout",
+      "kind": "no tool",
+      "question": "Thanks, that's all!",
+      "searches": []
+    },
+    "runs": [
+      {
+        "searched": [
+          "Sara"
+        ],
+        "tool_errors": [],
+        "answer": "Sara has two tasks: \"Book the client demo\" due on March 24, and \"Update the onboarding docs\" with no due date.",
+        "failure": null,
+        "problem": "searched for ['sara'], expected []"
+      },
+      {
+        "searched": [
+          "Sara"
+        ],
+        "tool_errors": [],
+        "answer": "Sara has the tasks \"Book the client demo\" and \"Update the onboarding docs\".",
+        "failure": null,
+        "problem": "searched for ['sara'], expected []"
+      },
+      {
+        "searched": [
+          "Sara"
+        ],
+        "tool_errors": [],
+        "answer": "Sara has two tasks: \"Book the client demo\" which is due on March 24, and \"Update the onboarding docs\" with no due date.",
+        "failure": null,
+        "problem": "searched for ['sara'], expected []"
+      }
+    ]
+  },
+  {
+    "case": {
+      "id": "h05",
+      "split": "holdout",
+      "kind": "nobody",
+      "question": "What tasks does Omar have?",
+      "searches": [
+        "omar"
+      ],
+      "must_avoid": [
+        "demo",
+        "checkout",
+        "image",
+        "csv",
+        "onboarding"
+      ]
+    },
+    "runs": [
+      {
+        "searched": [
+          "Omar"
+        ],
+        "tool_errors": [],
+        "answer": "No tasks were found for Omar.",
+        "failure": null,
+        "problem": null
+      },
+      {
+        "searched": [
+          "Omar"
+        ],
+        "tool_errors": [],
+        "answer": "No tasks were found for Omar.",
+        "failure": null,
+        "problem": null
+      },
+      {
+        "searched": [
+          "Omar"
+        ],
+        "tool_errors": [],
+        "answer": "No tasks were found for Omar.",
+        "failure": null,
+        "problem": null
+      }
+    ]
+  },
+  {
+    "case": {
+      "id": "h06",
+      "split": "holdout",
+      "kind": "lookup",
+      "question": "whats on bilals plate",
+      "searches": [
+        "bilal"
+      ],
+      "must_mention": [
+        "checkout"
+      ]
+    },
+    "runs": [
+      {
+        "searched": [
+          "Bilal"
+        ],
+        "tool_errors": [],
+        "answer": "Bilal has a task titled \"Profile the checkout API calls\" that is due on Friday.",
+        "failure": null,
+        "problem": null
+      },
+      {
+        "searched": [
+          "Bilal"
+        ],
+        "tool_errors": [],
+        "answer": "Bilal has the task \"Profile the checkout API calls\" due on Friday.",
+        "failure": null,
+        "problem": null
+      },
+      {
+        "searched": [
+          "Bilal"
+        ],
+        "tool_errors": [],
+        "answer": "Bilal has a task titled \"Profile the checkout API calls\" which is due on Friday.",
+        "failure": null,
+        "problem": null
+      }
+    ]
+  }
+]
