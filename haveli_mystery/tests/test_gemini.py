@@ -7,7 +7,7 @@ import pytest
 
 from game.engine import Game
 from game.gemini import GeminiClient, GeminiSettings
-from game.loop import UNCLEAR_REPLY, run_turn
+from game.loop import MAX_STEPS, STEP_LIMIT_REPLY, run_turn
 
 
 def call_part(call_id: str, place: str, **extra) -> dict:
@@ -62,9 +62,10 @@ def test_prompt_is_sent_separately_and_the_key_only_in_the_header(game: Game):
 
 
 @pytest.mark.parametrize("data", [{}, {"candidates": []}, {"candidates": [{"finishReason": "SAFETY"}]}])
-def test_a_blocked_or_empty_reply_gives_the_unclear_line(game: Game, data: dict):
-    client, _ = make_client(data)
-    assert run_turn(game, "hello", "the prompt", client) == UNCLEAR_REPLY
+def test_blocked_or_empty_replies_end_at_the_step_limit(game: Game, data: dict):
+    client, requests = make_client(*[data] * MAX_STEPS)
+    assert run_turn(game, "hello", "the prompt", client) == STEP_LIMIT_REPLY
+    assert len(requests) == MAX_STEPS
 
 
 def test_a_refused_request_raises(game: Game):

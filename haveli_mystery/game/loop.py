@@ -34,8 +34,10 @@ def run_turn(game: Game, player_text: str, system_prompt: str, chat_fn: ChatFn =
         reply = chat_fn(messages, tools)
         if not reply.tool_calls:
             text = (reply.content or "").strip()
+            if not text:
+                continue  # Gemini sometimes sends a blank answer, so ask again. It counts as a step
             # small models sometimes print a tool call as text instead of making one
-            return UNCLEAR_REPLY if not text or text.startswith("{") else text
+            return UNCLEAR_REPLY if text.startswith("{") else text
 
         messages.append(reply)  # the AI must see its own request before the result
         for call in reply.tool_calls:

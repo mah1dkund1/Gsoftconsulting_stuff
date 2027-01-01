@@ -50,6 +50,6 @@ The same six messages, one run each, with the same prompt and the `search_locati
 | `llama3.2:3b` (local) | 1 of 6 |
 | `gemini-3.5-flash-lite` (free tier) | 6 of 6 |
 
-Known problem: Gemini sometimes sends an empty answer after a tool result (2 of the 7 searches tried). The player then sees the "haveli does not answer" line, although the search worked.
+Gemini sometimes sends an empty answer after a tool result (2 of the first 7 searches). The loop now asks again when that happens, and each retry counts towards the step limit.
 
 `game/gemini.py` uses the `generateContent` API, as in Week 4. Google now calls it legacy but still supports it. Limits: it needs internet, and free-tier text may be used by Google to improve its products.
