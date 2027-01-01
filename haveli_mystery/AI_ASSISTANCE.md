@@ -11,3 +11,4 @@ Which parts were made with AI help, to be disclosed in the PR. Updated at each s
 | 2b | `tools.py`, game master prompt v1, `loop.py` | Written by Claude, one file at a time, explained to me after each |
 | 2b | `gemini.py` and its tests | Written by Claude. I chose Gemini and created the key |
 | 2b | `test_loop.py`, retry on blank answers | Written by Claude |
+| 2b | `play_ai.py` | Written by Claude |
