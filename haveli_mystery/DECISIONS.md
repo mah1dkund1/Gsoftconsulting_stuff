@@ -66,3 +66,14 @@ Gemini sometimes sends an empty answer after a tool result (2 of the first 7 sea
 - The "Accuse X?" question is our own text, not the AI's. Any message other than "confirm" drops the accusation, so an old one cannot be confirmed by mistake later.
 - Each message to the AI includes the places, the suspects and the clues found so far. Hidden clues and the solution are not included, and a test checks this.
 - Prompt v2 covers the five tools. v1 only knew how to search.
+
+## 11. What a suspect is told (2027-01-01)
+
+- Each suspect gets their own facts, secret, cover story and topics to dodge. They do not get the solution, the clues, the alibi checks or what the others know.
+- Every suspect is told "you did not kill Bare Abba", the culprit too. So no suspect can confess by accident, and the culprit's prompt looks like the others.
+- The main test changes only the culprit and checks that all four prompts stay the same.
+- Known limits, seen while trying the prompt by hand: in the last run Nazir still answered mostly in Urdu once in 4 tries, and Phuppo sometimes invents small gossip about the others. What a suspect says is talk, not evidence.
+
+## 12. Free-tier limit (2027-01-01)
+
+Gemini reported 15 requests per minute for this model. A question to a suspect will take 3 calls, so about 5 messages a minute. Scripts that send many messages must wait between them.
