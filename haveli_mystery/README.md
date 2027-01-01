@@ -77,7 +77,7 @@ The set-aside messages were not looked at while writing v3 and v4. 100% means th
 ## Limits
 
 - Games live in memory. Restarting the server ends them.
-- The free tier allows 15 AI requests a minute, which is about 5 to 7 messages. Google may use free-tier text to improve its products.
+- The free tier allows 15 AI requests a minute, which is about 5 to 7 messages, and 500 a day for each model. If a day runs out, set `GEMINI_MODEL=gemini-3.1-flash-lite` and restart. Google may use free-tier text to improve its products.
 - The narrator does not remember earlier messages, so "ask him again" does not work. Each suspect does remember.
 - The narrator can bend small details. The evidence panel always shows the exact clue.
 - There is one case, so the game can be solved once.

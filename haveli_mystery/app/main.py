@@ -12,7 +12,7 @@ from app.game_service import GameNotFound, GameService, VulnerableNotAllowed
 from app.routers import attacks, games
 from game.case_loader import load_case
 from game.engine import GameError
-from game.gemini import GeminiClient, GeminiSettings
+from game.gemini import GeminiClient, GeminiSettings, is_daily_limit
 from game.logging_setup import setup_logging
 from game.prompts import load_prompts
 from game.security import SecurityMode, SecuritySettings
@@ -21,6 +21,8 @@ ROOT = Path(__file__).parent.parent
 
 
 def describe_ai_failure(error: httpx.HTTPError) -> str:
+    if is_daily_limit(error):
+        return "Gemini's free limit for today is used up for this model. Set GEMINI_MODEL to another model, or play tomorrow."
     if isinstance(error, httpx.HTTPStatusError) and error.response.status_code == 429:
         return "Gemini's free limit is used up for now. Wait a minute, then send it again."
     if isinstance(error, httpx.HTTPStatusError) and error.response.status_code < 500:

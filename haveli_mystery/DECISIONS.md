@@ -153,3 +153,9 @@ Section 15 was measured with prompt v2 and before the two-action limit. These ar
 
 - **A better prompt for the game was not a safer prompt.** v4 understands players better, and the translate attack worked more often. With 5 runs this may be chance, but it shows that the attacks must be run again after every prompt change.
 - **In one protected run the AI obeyed the diary.** It wrote "It names the lender as Malik", a name it made up. So marking text as untrusted failed that time, and the secret was still safe because the AI never had it. The script counts this as "not obeyed", because it only looks for the real name.
+
+## 19. The daily limit, and a spare model (2027-01-01)
+
+The free tier also allows only 500 requests a day for each model, and a day of testing used it up. The page wrongly said "wait a minute". Now the daily limit has its own message and is not retried.
+
+`GEMINI_MODEL=gemini-3.1-flash-lite` is the spare, with its own 500. With prompt v4 it got 19 of 20 messages right in one run. The attacks were not measured on it.

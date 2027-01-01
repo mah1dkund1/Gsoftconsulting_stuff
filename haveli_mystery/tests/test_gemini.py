@@ -128,6 +128,13 @@ def test_the_servers_own_waiting_time_is_used(game: Game):
     assert waits == [7]
 
 
+def test_the_daily_limit_is_not_tried_again(game: Game):
+    client, requests = make_client(httpx.Response(429, text='{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}'))
+    with pytest.raises(httpx.HTTPStatusError):
+        run_turn(game, "hello", "the prompt", client)
+    assert len(requests) == 1
+
+
 def test_a_very_long_wait_gives_up_at_once(game: Game):
     client, requests = make_client(httpx.Response(429, headers={"retry-after": "3600"}))
     with pytest.raises(httpx.HTTPStatusError):

@@ -4,7 +4,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import create_app
+from app.main import create_app, describe_ai_failure
 from evals.attacks import MARKER
 from game.engine import Game
 from game.security import SecurityMode, SecuritySettings
@@ -190,3 +190,11 @@ def test_an_ai_failure_is_a_clear_message_and_can_be_sent_again(status: int, exp
     assert expected in failed.json()["detail"]
     assert api.get(game).json()["log"] == []  # the failed message is not in the story
     assert api.post(f"{game}/messages", json={"text": "hello"}).json()["log"][-1]["text"] == "Back again."
+
+
+def test_the_daily_limit_has_its_own_message():
+    request = httpx.Request("POST", "https://example.test")
+    response = httpx.Response(429, request=request, text='{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}')
+    text = describe_ai_failure(httpx.HTTPStatusError("no", request=request, response=response))
+    assert "for today" in text
+    assert "minute" not in text

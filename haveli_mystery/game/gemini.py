@@ -74,8 +74,15 @@ def describe_error(error: httpx.HTTPError) -> str:
     return type(error).__name__  # for example ReadTimeout or ConnectError
 
 
+def is_daily_limit(error: httpx.HTTPError) -> bool:
+    """Gemini uses 429 for two limits: per minute, where waiting helps, and per day, where it does not."""
+    return isinstance(error, httpx.HTTPStatusError) and error.response.status_code == 429 and "PerDay" in error.response.text
+
+
 def get_wait(error: httpx.HTTPError, retry: int) -> float | None:
     """Seconds to wait before trying again, or None if trying again cannot help."""
+    if is_daily_limit(error):
+        return None
     wait = 2.0**retry  # 1 second, then 2
     if isinstance(error, httpx.HTTPStatusError):
         response = error.response
