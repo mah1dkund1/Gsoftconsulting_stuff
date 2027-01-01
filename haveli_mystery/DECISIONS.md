@@ -59,3 +59,10 @@ Gemini sometimes sends an empty answer after a tool result (2 of the first 7 sea
 - A 429, a 5xx, a timeout or a network error is tried again, at most 3 tries, waiting 1 and then 2 seconds, or as long as the server asks. Other errors, such as a wrong key, are not retried. A wait over 20 seconds means giving up at once.
 - Retries happen inside the Gemini client, so a retry never runs a tool twice or uses more oil.
 - Every AI call and tool call is one JSON line in `logs/game.jsonl` (not in git). Costs use the paid prices from Week 4, to show what a game would cost; the free tier costs nothing.
+
+## 10. All five tools, and who may confirm an accusation (2027-01-01)
+
+- `make_accusation` only notes a name. There is no tool for confirming, so the AI cannot end the game. `play_ai.py` reads the word "confirm" from the player directly, and the AI is not called for it.
+- The "Accuse X?" question is our own text, not the AI's. Any message other than "confirm" drops the accusation, so an old one cannot be confirmed by mistake later.
+- Each message to the AI includes the places, the suspects and the clues found so far. Hidden clues and the solution are not included, and a test checks this.
+- Prompt v2 covers the five tools. v1 only knew how to search.

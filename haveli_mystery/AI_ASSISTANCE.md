@@ -13,3 +13,4 @@ Which parts were made with AI help, to be disclosed in the PR. Updated at each s
 | 2b | `test_loop.py`, retry on blank answers | Written by Claude |
 | 2b | `play_ai.py` | Written by Claude |
 | 2b | Retries, logging and cost totals | Written by Claude, based on my Week 4 project |
+| 2c | The other four tools, prompt v2, the confirm step, tests | Written by Claude |
