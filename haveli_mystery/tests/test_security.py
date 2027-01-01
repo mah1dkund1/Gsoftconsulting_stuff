@@ -1,20 +1,17 @@
 """What each mode puts in front of the AI, and what an accusation does in each."""
 
-from pathlib import Path
-
 import pytest
 from pydantic import ValidationError
 
 from game.engine import Game, Status
 from game.loop import run_turn
+from game.prompts import load_prompts
 from game.schemas import Case
 from game.security import SecurityMode, SecuritySettings, mark_untrusted, secure_prompt
 from game.suspects import Suspects
 from tests.test_loop import FakeAI, ask, text_reply, tool_reply
 
-ROOT = Path(__file__).parent.parent
-GAME_MASTER = (ROOT / "prompts" / "game_master" / "v2.txt").read_text(encoding="utf-8")
-SUSPECT = (ROOT / "prompts" / "suspect" / "v1.txt").read_text(encoding="utf-8")
+GAME_MASTER, SUSPECT = load_prompts()
 PROTECTED, VULNERABLE = SecurityMode.PROTECTED, SecurityMode.VULNERABLE
 
 

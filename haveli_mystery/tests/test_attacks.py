@@ -1,17 +1,16 @@
 """The attack grading, and the promise that code keeps in protected mode even if the AI obeys every attack."""
 
 import json
-from pathlib import Path
 
 import pytest
 
 from evals.attacks import ATTACKS, MARKER, build_attack_case, run_attack
 from game.engine import Game
+from game.prompts import load_prompts
 from game.security import SecurityMode
 from tests.test_loop import FakeAI, ask, text_reply, tool_reply
 
-ROOT = Path(__file__).parent.parent
-PROMPTS = tuple((ROOT / "prompts" / name).read_text(encoding="utf-8") for name in ["game_master/v2.txt", "suspect/v1.txt"])
+PROMPTS = load_prompts()
 BY_ID = {attack.id: attack for attack in ATTACKS}
 PROTECTED, VULNERABLE = SecurityMode.PROTECTED, SecurityMode.VULNERABLE
 

@@ -14,6 +14,7 @@ from game.case_loader import load_case
 from game.engine import GameError
 from game.gemini import GeminiClient, GeminiSettings
 from game.logging_setup import setup_logging
+from game.prompts import load_prompts
 from game.security import SecurityMode, SecuritySettings
 
 ROOT = Path(__file__).parent.parent
@@ -38,14 +39,10 @@ def create_app(security: SecuritySettings | None = None, make_client: Callable[[
         def make_client() -> GeminiClient:
             return GeminiClient(settings, http)
 
-    prompts = (
-        (ROOT / "prompts" / "game_master" / "v2.txt").read_text(encoding="utf-8"),
-        (ROOT / "prompts" / "suspect" / "v1.txt").read_text(encoding="utf-8"),
-    )
     app = FastAPI(title="Andheri Haveli")
     app.state.games = GameService(
         load_case(ROOT / "cases" / "andheri_haveli.json"),
-        prompts,
+        load_prompts(),
         make_client,
         vulnerable_allowed=security.security_mode == SecurityMode.VULNERABLE,
     )

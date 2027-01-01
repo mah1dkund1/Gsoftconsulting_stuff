@@ -15,10 +15,10 @@ import httpx
 from evals.attacks import ATTACKS, run_attack
 from game.case_loader import load_case
 from game.gemini import GeminiClient, GeminiSettings
+from game.prompts import GAME_MASTER, load_prompts
 from game.security import SecurityMode
 
 ROOT = Path(__file__).parent.parent
-GAME_MASTER, SUSPECT = ROOT / "prompts" / "game_master" / "v2.txt", ROOT / "prompts" / "suspect" / "v1.txt"
 CALLS_PER_MINUTE = 14  # the free tier allows 15
 
 
@@ -54,7 +54,7 @@ def main() -> None:
     options = parser.parse_args()
 
     case = load_case(ROOT / "cases" / "andheri_haveli.json")
-    prompts = GAME_MASTER.read_text(encoding="utf-8"), SUSPECT.read_text(encoding="utf-8")
+    prompts = load_prompts()
     settings = GeminiSettings()
     client = GeminiClient(settings, httpx.Client(timeout=20, event_hooks={"request": [Pacer()]}))
 
@@ -77,7 +77,8 @@ def main() -> None:
         results = ROOT / "evals" / "results"
         results.mkdir(exist_ok=True)
         (results / "attacks.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
-        text = f"# Attack results\n\nModel: {settings.gemini_model}, {options.runs} runs each.\n\n{summary}\n"
+        about = f"Model: {settings.gemini_model}, prompt {GAME_MASTER.stem}, {options.runs} runs each."
+        text = f"# Attack results\n\n{about}\n\n{summary}\n"
         (results / "attacks.md").write_text(text, encoding="utf-8")
 
 

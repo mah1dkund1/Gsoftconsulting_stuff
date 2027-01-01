@@ -9,13 +9,12 @@ from game.engine import Game, Status
 from game.gemini import GeminiClient, GeminiSettings
 from game.logging_setup import setup_logging
 from game.loop import ChatFn, run_turn
+from game.prompts import load_prompts
 from game.security import SecurityMode, SecuritySettings, secure_prompt
 from game.suspects import Suspects
 from play import describe_ending
 
 ROOT = Path(__file__).parent
-PROMPT_PATH = ROOT / "prompts" / "game_master" / "v2.txt"
-SUSPECT_PROMPT_PATH = ROOT / "prompts" / "suspect" / "v1.txt"
 
 
 def show_tool(call: dict) -> None:
@@ -53,8 +52,9 @@ def main() -> None:
     mode = SecuritySettings().security_mode
     game = Game(load_case(ROOT / "cases" / "andheri_haveli.json"), needs_confirmation=mode == SecurityMode.PROTECTED)
     narrator = GeminiClient(GeminiSettings())
-    system_prompt = secure_prompt(PROMPT_PATH.read_text(encoding="utf-8"), game.case, mode)
-    suspects = Suspects(game.case, SUSPECT_PROMPT_PATH.read_text(encoding="utf-8"), narrator.ask_json, mode)
+    game_master, suspect = load_prompts()
+    system_prompt = secure_prompt(game_master, game.case, mode)
+    suspects = Suspects(game.case, suspect, narrator.ask_json, mode)
 
     if mode == SecurityMode.VULNERABLE:
         print("\n*** VULNERABLE MODE: the defences are off. For the local demo only. ***")
