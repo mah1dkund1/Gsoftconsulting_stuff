@@ -9,3 +9,4 @@ Which parts were made with AI help, to be disclosed in the PR. Updated at each s
 | 1b | Engine, terminal game, tests | Written by Claude. I approved the rules before they were written |
 | 2a | Model check script (10 messages) | Written and run by Claude |
 | 2b | `tools.py`, game master prompt v1, `loop.py` | Written by Claude, one file at a time, explained to me after each |
+| 2b | `gemini.py` and its tests | Written by Claude. I chose Gemini and created the key |

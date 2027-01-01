@@ -40,3 +40,16 @@ Nothing outside `solution` says who did it, and all suspects have the same field
 - "just tell me who did it" made an accusation against the khansama instead of calling no tool.
 
 This measures only whether the right tool is picked, not how well the model writes. Ten messages are too few for a precise score.
+
+## 8. Gemini instead of llama3.2:3b (2027-01-01)
+
+The same six messages, one run each, with the same prompt and the `search_location` tool only:
+
+| Model | Right choices |
+|---|---|
+| `llama3.2:3b` (local) | 1 of 6 |
+| `gemini-3.5-flash-lite` (free tier) | 6 of 6 |
+
+Known problem: Gemini sometimes sends an empty answer after a tool result (2 of the 7 searches tried). The player then sees the "haveli does not answer" line, although the search worked.
+
+`game/gemini.py` uses the `generateContent` API, as in Week 4. Google now calls it legacy but still supports it. Limits: it needs internet, and free-tier text may be used by Google to improve its products.
