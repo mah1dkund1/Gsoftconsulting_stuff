@@ -25,11 +25,19 @@ def call_model(messages: list, tools: list[dict]) -> ollama.Message:
     return response.message
 
 
+def describe_game(game: Game) -> str:
+    """What the AI may know right now: places, suspects and the clues already found. Nothing hidden."""
+    places = ", ".join(f"{location.id} ({location.name})" for location in game.case.locations)
+    suspects = ", ".join(f"{suspect.id} ({suspect.name}: {suspect.role})" for suspect in game.case.suspects)
+    clues = ", ".join(f"{clue.id} ({clue.name})" for clue in game.case.clues if clue.id in game.found) or "none"
+    return f"Places: {places}\nSuspects: {suspects}\nClues found so far: {clues}"
+
+
 def run_turn(game: Game, player_text: str, system_prompt: str, chat_fn: ChatFn = call_model) -> str:
     """Handle one message from the player and return the narrator's answer."""
     tools = build_tools(game.case)
     messages = [
-        {"role": "system", "content": system_prompt},
+        {"role": "system", "content": f"{system_prompt}\n\n{describe_game(game)}"},
         {"role": "user", "content": player_text},
     ]
 

@@ -64,7 +64,8 @@ def test_prompt_is_sent_separately_and_the_key_only_in_the_header(game: Game):
     client, requests = make_client(model_says({"text": "Hello."}))
     run_turn(game, "hello", "the prompt", client)
     body = json.loads(requests[0].content)
-    assert body["systemInstruction"] == {"parts": [{"text": "the prompt"}]}
+    assert body["systemInstruction"]["parts"][0]["text"].startswith("the prompt")
+    assert [content["role"] for content in body["contents"]] == ["user"]
     assert requests[0].headers["x-goog-api-key"] == "test-key"
     assert "test-key" not in str(requests[0].url)
 

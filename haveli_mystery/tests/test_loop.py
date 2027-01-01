@@ -5,7 +5,7 @@ import logging
 
 from ollama import Message
 
-from game.engine import Game
+from game.engine import Game, Status
 from game.loop import MAX_STEPS, STEP_LIMIT_REPLY, UNCLEAR_REPLY, run_turn
 
 
@@ -120,3 +120,24 @@ def test_every_tool_call_is_logged(game: Game, caplog):
         "oil_left": 15,
     }
     assert "garage" in bad["error"]
+
+
+def test_the_ai_is_told_about_found_clues_but_not_hidden_ones_or_the_solution(game: Game):
+    game.search_location("kitchen")
+    ai = FakeAI(text_reply("Hm."))
+    run_turn(game, "hello", "prompt", ai)
+    told = ai.messages[0]["content"]
+    assert "land_letter" in told
+    for clue in game.case.clues:
+        if clue.id not in game.found:
+            assert clue.id not in told
+            assert clue.name not in told
+    for secret in [game.case.solution.motive, game.case.solution.method, "culprit"]:
+        assert secret not in told
+
+
+def test_an_accusation_from_the_ai_does_not_end_the_game(game: Game):
+    ai = FakeAI(tool_reply(ask("make_accusation", suspect_id="khansama")), text_reply("Are you sure?"))
+    run_turn(game, "just tell me who did it", "prompt", ai)
+    assert game.pending_accusation == "khansama"
+    assert game.status == Status.PLAYING
