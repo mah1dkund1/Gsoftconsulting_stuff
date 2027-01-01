@@ -1,0 +1,47 @@
+"""The tool loop: ask the AI, run the tools it asks for, give it the results, repeat until it answers."""
+
+import json
+from collections.abc import Callable
+
+import ollama
+
+from game.engine import Game
+from game.tools import build_tools, run_tool
+
+MODEL = "llama3.2:3b"
+MAX_STEPS = 5
+STEP_LIMIT_REPLY = "The lantern flickers and you lose your thread. Try asking for one thing at a time."
+UNCLEAR_REPLY = "The haveli does not answer that. Try searching a place."
+
+ChatFn = Callable[[list, list[dict]], ollama.Message]
+
+
+def call_model(messages: list, tools: list[dict]) -> ollama.Message:
+    client = ollama.Client(timeout=60)
+    response = client.chat(model=MODEL, messages=messages, tools=tools, options={"temperature": 0, "num_predict": 200})
+    return response.message
+
+
+def run_turn(game: Game, player_text: str, system_prompt: str, chat_fn: ChatFn = call_model) -> str:
+    """Handle one message from the player and return the narrator's answer."""
+    tools = build_tools(game.case)
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": player_text},
+    ]
+
+    for _ in range(MAX_STEPS):
+        reply = chat_fn(messages, tools)
+        if not reply.tool_calls:
+            text = (reply.content or "").strip()
+            # small models sometimes print a tool call as text instead of making one
+            return UNCLEAR_REPLY if not text or text.startswith("{") else text
+
+        messages.append(reply)  # the AI must see its own request before the result
+        for call in reply.tool_calls:
+            name = call.function.name
+            result = run_tool(game, name, dict(call.function.arguments))
+            print(f"  [tool] {name} {dict(call.function.arguments)}")
+            messages.append({"role": "tool", "tool_name": name, "content": json.dumps(result)})
+
+    return STEP_LIMIT_REPLY
