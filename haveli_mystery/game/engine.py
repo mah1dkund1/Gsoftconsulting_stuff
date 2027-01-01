@@ -53,11 +53,15 @@ class Game:
         return {"clue": clue.name, "text": clue.examine_text}
 
     def question_suspect(self, suspect_id: str) -> dict:
-        """Every question uses oil. For now the suspect only gives an alibi; the AI answers from step 3."""
+        """Every question uses oil. Without AI the suspect only gives an alibi; suspects.py gives the real answers."""
         self._require_playing()
         suspect = self._get_suspect(suspect_id)
         self._use_oil()
         return {"suspect": suspect.name, "reply": suspect.alibi_claim}
+
+    def give_back_oil(self) -> None:
+        """For when the AI failed and the player got nothing for their oil."""
+        self.oil_left += 1
 
     def check_alibi(self, suspect_id: str) -> dict:
         self._require_playing()

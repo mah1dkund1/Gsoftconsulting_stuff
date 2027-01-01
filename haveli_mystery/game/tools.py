@@ -4,10 +4,12 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Annotated
 
+import httpx
 from pydantic import AfterValidator, BaseModel, ConfigDict, StringConstraints, ValidationError
 
 from game.engine import Game, GameError
 from game.schemas import Case
+from game.suspects import Suspects
 
 # Other names the player or the AI may use, and the id each one stands for.
 OTHER_NAMES = {
@@ -53,42 +55,55 @@ class SuspectArgs(ToolArgs):
 
 class QuestionArgs(ToolArgs):
     suspect_id: GameId
-    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]  # used when the suspects become AI
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+def ask_suspect(game: Game, args: QuestionArgs, suspects: Suspects | None) -> dict:
+    """The engine checks the move and takes the oil, then the suspect's own AI call answers."""
+    result = game.question_suspect(args.suspect_id)
+    if suspects is None:
+        return result  # no AI for the suspects: the written alibi
+    try:
+        answer = suspects.answer(args.suspect_id, args.question)
+    except httpx.HTTPError:
+        game.give_back_oil()
+        raise
+    return {"suspect": result["suspect"], **answer.model_dump()}
 
 
 @dataclass(frozen=True)
 class Tool:
     description: str
     args: type[ToolArgs]
-    run: Callable  # takes the game and the checked arguments
+    run: Callable  # takes the game, the checked arguments and the suspects
 
 
 TOOLS = {
     "search_location": Tool(
         "Search one place in the haveli for clues.",
         LocationArgs,
-        lambda game, args: game.search_location(args.location_id),
+        lambda game, args, suspects: game.search_location(args.location_id),
     ),
     "examine_evidence": Tool(
         "Look closely at, or read, one clue that was already found.",
         ClueArgs,
-        lambda game, args: game.examine_evidence(args.clue_id),
+        lambda game, args, suspects: game.examine_evidence(args.clue_id),
     ),
     "question_suspect": Tool(
         "Ask one suspect a question.",
         QuestionArgs,
-        lambda game, args: game.question_suspect(args.suspect_id),
+        ask_suspect,
     ),
     "check_alibi": Tool(
         "Check whether one suspect's alibi is true.",
         SuspectArgs,
-        lambda game, args: game.check_alibi(args.suspect_id),
+        lambda game, args, suspects: game.check_alibi(args.suspect_id),
     ),
     # only notes the name: there is no tool for confirming, so the AI cannot end the game
     "make_accusation": Tool(
         "Accuse one suspect of the murder. Only when the player clearly accuses them.",
         SuspectArgs,
-        lambda game, args: game.accuse(args.suspect_id),
+        lambda game, args, suspects: game.accuse(args.suspect_id),
     ),
 }
 
@@ -112,13 +127,13 @@ def build_tools(case: Case) -> list[dict]:
     return tools
 
 
-def run_tool(game: Game, name: str, arguments: dict) -> dict:
+def run_tool(game: Game, name: str, arguments: dict, suspects: Suspects | None = None) -> dict:
     """Run one request from the AI. A bad request gives an error the AI can read, not a crash."""
     if name not in TOOLS:
         return {"error": f"There is no tool called '{name}'."}
     tool = TOOLS[name]
     try:
-        return tool.run(game, tool.args.model_validate(arguments))
+        return tool.run(game, tool.args.model_validate(arguments), suspects)
     except ValidationError:
         return {"error": f"{name} needs exactly these arguments, as text: {', '.join(tool.args.model_fields)}."}
     except GameError as error:

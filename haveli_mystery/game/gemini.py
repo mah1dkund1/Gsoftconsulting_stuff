@@ -51,6 +51,8 @@ def to_contents(messages: list) -> list[dict]:
             contents[-1]["parts"].append({"functionResponse": result})
         elif message["role"] == "user":
             contents.append({"role": "user", "parts": [{"text": message["content"]}]})
+        elif message["role"] == "assistant":  # an earlier answer from a suspect
+            contents.append({"role": "model", "parts": [{"text": message["content"]}]})
     return contents
 
 
@@ -111,6 +113,21 @@ class GeminiClient:
             },
         }
         return to_reply(self._post(body))
+
+    def ask_json(self, system_prompt: str, messages: list[dict], schema: dict) -> str:
+        """A plain question without tools, answered as JSON. Used for the suspects."""
+        body = {
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
+            "contents": to_contents(messages),
+            "generationConfig": {
+                "temperature": 0.7,  # a little variety, so a suspect does not sound like a recording
+                "maxOutputTokens": 300,
+                "responseMimeType": "application/json",
+                "responseJsonSchema": schema,
+                "thinkingConfig": {"thinkingLevel": "minimal"},
+            },
+        }
+        return to_reply(self._post(body)).content
 
     def _post(self, body: dict) -> dict:
         """Send the request. If the failure is temporary, wait and try again. Every try is logged."""

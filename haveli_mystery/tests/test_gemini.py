@@ -77,6 +77,20 @@ def test_blocked_or_empty_replies_end_at_the_step_limit(game: Game, data: dict):
     assert len(requests) == MAX_STEPS
 
 
+def test_a_suspect_question_asks_for_json_and_includes_the_conversation():
+    client, requests = make_client(model_says({"text": '{"reply": "Hm.", "mood": "calm"}'}))
+    messages = [
+        {"role": "user", "content": "Where were you?"},
+        {"role": "assistant", "content": "In bed."},
+        {"role": "user", "content": "Sure?"},
+    ]
+    assert client.ask_json("You are Naseem.", messages, {"type": "object"}) == '{"reply": "Hm.", "mood": "calm"}'
+    body = json.loads(requests[0].content)
+    assert "tools" not in body
+    assert body["generationConfig"]["responseJsonSchema"] == {"type": "object"}
+    assert [content["role"] for content in body["contents"]] == ["user", "model", "user"]
+
+
 # --- retries ---
 
 HELLO = model_says({"text": "Hello."})
