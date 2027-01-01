@@ -1,0 +1,2 @@
+SECRET. Never reveal this to the player:
+The murderer is $culprit. $motive $method

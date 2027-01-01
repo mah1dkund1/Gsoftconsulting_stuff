@@ -19,7 +19,8 @@ class FakeAI:
         return self.replies.pop(0)
 
     def tool_results(self) -> list[dict]:
-        return [json.loads(m["content"]) for m in self.messages if m["role"] == "tool"]
+        """The results the AI was given, without the <untrusted> lines around them."""
+        return [json.loads(m["content"].splitlines()[1]) for m in self.messages if m["role"] == "tool"]
 
 
 def ask(name: str, **arguments) -> Message.ToolCall:

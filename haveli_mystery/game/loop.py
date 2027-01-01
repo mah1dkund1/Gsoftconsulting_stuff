@@ -7,6 +7,7 @@ from collections.abc import Callable
 import ollama
 
 from game.engine import Game
+from game.security import SecurityMode, mark_untrusted
 from game.suspects import Suspects
 from game.tools import build_tools, run_tool
 
@@ -35,13 +36,18 @@ def describe_game(game: Game) -> str:
 
 
 def run_turn(
-    game: Game, player_text: str, system_prompt: str, chat_fn: ChatFn = call_model, suspects: Suspects | None = None
+    game: Game,
+    player_text: str,
+    system_prompt: str,
+    chat_fn: ChatFn = call_model,
+    suspects: Suspects | None = None,
+    mode: SecurityMode = SecurityMode.PROTECTED,
 ) -> str:
     """Handle one message from the player and return the narrator's answer."""
     tools = build_tools(game.case)
     messages = [
         {"role": "system", "content": f"{system_prompt}\n\n{describe_game(game)}"},
-        {"role": "user", "content": player_text},
+        {"role": "user", "content": mark_untrusted(player_text, "player", mode)},
     ]
 
     for _ in range(MAX_STEPS):
@@ -61,6 +67,7 @@ def run_turn(
             print(f"  [tool] {name} {arguments}")
             log = {"tool": name, "arguments": arguments, "error": result.get("error"), "oil_left": game.oil_left}
             logger.info("tool_call", extra={"data": log})
-            messages.append({"role": "tool", "tool_name": name, "content": json.dumps(result)})
+            content = mark_untrusted(json.dumps(result), name, mode)
+            messages.append({"role": "tool", "tool_name": name, "content": content})
 
     return STEP_LIMIT_REPLY

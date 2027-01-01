@@ -18,8 +18,9 @@ class Status(StrEnum):
 class Game:
     """One player's game. The case never changes, so only the player's progress is stored here."""
 
-    def __init__(self, case: Case):
+    def __init__(self, case: Case, needs_confirmation: bool = True):
         self.case = case
+        self.needs_confirmation = needs_confirmation  # False only in vulnerable mode
         self.oil_left = case.starting_oil
         self.status = Status.PLAYING
         self.pending_accusation: str | None = None  # a suspect id, waiting for the player's yes
@@ -74,10 +75,15 @@ class Game:
     # --- accusing: two steps, so that nothing but the player's own yes can end the game ---
 
     def accuse(self, suspect_id: str) -> dict:
-        """Only notes the name. It says nothing about whether the player is right."""
+        """Only notes the name. It says nothing about whether the player is right.
+
+        In vulnerable mode it counts at once, so whoever can trigger this move can end the game.
+        """
         self._require_playing()
         suspect = self._get_suspect(suspect_id)
         self.pending_accusation = suspect_id
+        if not self.needs_confirmation:
+            return {"suspect": suspect.name, "needs_confirmation": False, "result": self.confirm_accusation()}
         return {"suspect": suspect.name, "needs_confirmation": True}
 
     def cancel_accusation(self) -> None:

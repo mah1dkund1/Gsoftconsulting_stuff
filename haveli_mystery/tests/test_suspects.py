@@ -114,7 +114,8 @@ def test_each_suspect_remembers_only_their_own_conversation(game: Game):
 
     khansama_prompt, khansama_messages = ask.sent[2]
     assert khansama_prompt.startswith("You are Nazir")
-    assert khansama_messages == [{"role": "user", "content": "And you?"}]
+    assert len(khansama_messages) == 1
+    assert "And you?" in khansama_messages[0]["content"]
 
     phuppo_messages = ask.sent[3][1]
     assert [message["role"] for message in phuppo_messages] == ["user", "assistant", "user"]  # the bad try is gone

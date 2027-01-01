@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, StringConstraints, ValidationError
 
 from game.schemas import Case, Suspect
+from game.security import SecurityMode, mark_untrusted, secure_prompt
 
 MAX_RETRIES = 2  # so at most 3 tries
 
@@ -61,13 +62,17 @@ def describe_problems(error: ValidationError) -> str:
 class Suspects:
     """Asks the suspects questions, and keeps a separate conversation with each one."""
 
-    def __init__(self, case: Case, template: str, ask: AskFn):
+    def __init__(self, case: Case, template: str, ask: AskFn, mode: SecurityMode = SecurityMode.PROTECTED):
         self.ask = ask
-        self.prompts = {suspect.id: build_suspect_prompt(case, suspect, template) for suspect in case.suspects}
+        self.mode = mode
+        self.prompts = {
+            suspect.id: secure_prompt(build_suspect_prompt(case, suspect, template), case, mode) for suspect in case.suspects
+        }
         self.conversations: dict[str, list[dict]] = {suspect.id: [] for suspect in case.suspects}
 
     def answer(self, suspect_id: str, question: str) -> SuspectReply:
         """One checked answer. Bad JSON goes back with what was wrong; if it stays bad, a safe line is used."""
+        question = mark_untrusted(question, "player", self.mode)
         conversation = self.conversations[suspect_id]
         messages = [*conversation, {"role": "user", "content": question}]
         schema = SuspectReply.model_json_schema()

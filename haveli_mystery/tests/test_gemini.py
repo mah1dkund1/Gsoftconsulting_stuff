@@ -45,7 +45,7 @@ def test_a_search_goes_through_the_loop(game: Game):
     assert game.searched == {"kitchen"}
 
     user, model, result = json.loads(requests[1].content)["contents"]
-    assert user["parts"] == [{"text": "kitchen dekho"}]
+    assert "kitchen dekho" in user["parts"][0]["text"]
     assert model["parts"] == [signed]  # the signature goes back unchanged
     assert result["parts"][0]["functionResponse"]["id"] == "a1"
 
