@@ -1,0 +1,35 @@
+name: Haveli mystery CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: haveli_mystery
+
+jobs:
+  test:
+    name: Haveli mystery lint and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: haveli_mystery/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Format
+        run: ruff format --check .
+      - name: Tests
+        # the AI is faked, so no key is needed
+        run: python -m pytest
+      - name: The page's script has no syntax errors
+        run: node --check web/app.js
