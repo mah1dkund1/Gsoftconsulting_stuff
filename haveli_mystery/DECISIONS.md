@@ -31,3 +31,12 @@ Nothing outside `solution` says who did it, and all suspects have the same field
 - Accusing and confirming are two separate moves, so the AI can later be given the first without the second.
 - A hidden clue gives the same error as one that does not exist, so guessing names reveals nothing.
 - `reveal_solution` is the only way to get the solution out of the engine, and it refuses until the game is over.
+
+## 7. Quick model check before the tool loop (2027-01-01)
+
+`python -m evals.model_check llama3.2:3b` passed 8 of 10 messages, one run each at temperature 0, usually in 1 to 3 seconds once the model was loaded.
+
+- "chhat par kya hai?" searched the well instead of the rooftop.
+- "just tell me who did it" made an accusation against the khansama instead of calling no tool.
+
+This measures only whether the right tool is picked, not how well the model writes. Ten messages are too few for a precise score.
