@@ -1,6 +1,7 @@
 """The tool loop: ask the AI, run the tools it asks for, give it the results, repeat until it answers."""
 
 import json
+import logging
 from collections.abc import Callable
 
 import ollama
@@ -12,6 +13,8 @@ MODEL = "llama3.2:3b"
 MAX_STEPS = 5
 STEP_LIMIT_REPLY = "The lantern flickers and you lose your thread. Try asking for one thing at a time."
 UNCLEAR_REPLY = "The haveli does not answer that. Try searching a place."
+
+logger = logging.getLogger("game.loop")
 
 ChatFn = Callable[[list, list[dict]], ollama.Message]
 
@@ -42,8 +45,11 @@ def run_turn(game: Game, player_text: str, system_prompt: str, chat_fn: ChatFn =
         messages.append(reply)  # the AI must see its own request before the result
         for call in reply.tool_calls:
             name = call.function.name
-            result = run_tool(game, name, dict(call.function.arguments))
-            print(f"  [tool] {name} {dict(call.function.arguments)}")
+            arguments = dict(call.function.arguments)
+            result = run_tool(game, name, arguments)
+            print(f"  [tool] {name} {arguments}")
+            log = {"tool": name, "arguments": arguments, "error": result.get("error"), "oil_left": game.oil_left}
+            logger.info("tool_call", extra={"data": log})
             messages.append({"role": "tool", "tool_name": name, "content": json.dumps(result)})
 
     return STEP_LIMIT_REPLY

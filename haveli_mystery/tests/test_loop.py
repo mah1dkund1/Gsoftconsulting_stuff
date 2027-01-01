@@ -1,6 +1,7 @@
 """The tool loop, tested with a fake AI that reads its replies from a list."""
 
 import json
+import logging
 
 from ollama import Message
 
@@ -101,3 +102,21 @@ def test_blank_answers_stop_at_the_step_limit(game: Game):
     ai = FakeAI(*[text_reply("") for _ in range(MAX_STEPS + 1)])
     assert run_turn(game, "hello", "prompt", ai) == STEP_LIMIT_REPLY
     assert len(ai.replies) == 1
+
+
+def test_every_tool_call_is_logged(game: Game, caplog):
+    ai = FakeAI(
+        tool_reply(ask("search_location", location_id="kitchen")),
+        tool_reply(ask("search_location", location_id="garage")),
+        text_reply("Done."),
+    )
+    with caplog.at_level(logging.INFO, logger="game"):
+        run_turn(game, "search", "prompt", ai)
+    good, bad = [record.data for record in caplog.records if record.message == "tool_call"]
+    assert good == {
+        "tool": "search_location",
+        "arguments": {"location_id": "kitchen"},
+        "error": None,
+        "oil_left": 15,
+    }
+    assert "garage" in bad["error"]
