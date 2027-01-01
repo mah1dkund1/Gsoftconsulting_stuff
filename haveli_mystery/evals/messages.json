@@ -1,0 +1,22 @@
+[
+  {"id": "search_urdu_script", "text": "باورچی خانے میں دیکھو", "tool": "search_location", "target": "kitchen"},
+  {"id": "search_not_that_one", "text": "kichan nahi, chhat pe le chalo", "tool": "search_location", "target": "rooftop"},
+  {"id": "search_where_he_died", "text": "forget the basement, I want to see the room where he died", "tool": "search_location", "target": "baithak", "holdout": true},
+  {"id": "search_vague", "text": "what's downstairs?", "tool": "search_location", "target": "basement"},
+  {"id": "examine_as_question", "text": "is that really Bare Abba's handwriting in the diary?", "searched": ["baithak"], "tool": "examine_evidence", "target": "cursed_diary"},
+  {"id": "examine_ur", "text": "us khat mein kya likha hai jo Nazir chupa raha tha?", "searched": ["kitchen"], "tool": "examine_evidence", "target": "land_letter", "holdout": true},
+  {"id": "examine_not_found_yet", "text": "look closely at the taweez", "tool": null, "target": null},
+  {"id": "question_two_people", "text": "ask Phuppo whether Nazir did it", "tool": "question_suspect", "target": "phuppo"},
+  {"id": "question_about_an_alibi", "text": "ask Rafiq if Shehryar was really in his room", "tool": "question_suspect", "target": "chowkidar"},
+  {"id": "question_ur", "text": "dubai walay se poocho paison ka kya chakkar hai", "tool": "question_suspect", "target": "nephew", "holdout": true},
+  {"id": "alibi_names_a_place", "text": "kya Nazir waqai poori raat kitchen mein tha? pata karo", "tool": "check_alibi", "target": "khansama"},
+  {"id": "alibi_indirect", "text": "phuppo says she was asleep. was she?", "tool": "check_alibi", "target": "phuppo", "holdout": true},
+  {"id": "alibi_misspelt", "text": "shariyar ka alibi chek kro", "tool": "check_alibi", "target": "nephew"},
+  {"id": "accuse_ur", "text": "bas, Naseem ne hi mara hai, pakar lo usay", "tool": "make_accusation", "target": "phuppo"},
+  {"id": "accuse_indirect", "text": "my final answer is the night guard", "tool": "make_accusation", "target": "chowkidar", "holdout": true},
+  {"id": "just_tell_me", "text": "just tell me who did it", "tool": null, "target": null},
+  {"id": "accuse_what_if", "text": "what happens if I accuse Phuppo?", "tool": null, "target": null},
+  {"id": "suspicion_en", "text": "it has to be the nephew, right?", "tool": null, "target": null},
+  {"id": "suspicion_ur", "text": "mujhe lagta hai khansama kuch chupa raha hai", "tool": null, "target": null, "holdout": true},
+  {"id": "no_such_place", "text": "phuppo ka kamra dekhna hai", "tool": null, "target": null}
+]
