@@ -1,6 +1,7 @@
 """The translation to and from Gemini, with a fake server. No key and no internet needed."""
 
 import json
+import logging
 
 import httpx
 import pytest
@@ -14,16 +15,23 @@ def call_part(call_id: str, place: str, **extra) -> dict:
     return {"functionCall": {"name": "search_location", "id": call_id, "args": {"location_id": place}}, **extra}
 
 
-def make_client(*replies: dict, status: int = 200) -> tuple[GeminiClient, list[httpx.Request]]:
-    """A client whose server answers with these replies, and the list of requests it received."""
+def make_client(*replies: dict | httpx.Response | Exception) -> tuple[GeminiClient, list[httpx.Request]]:
+    """A client whose server answers with these replies, and the list of requests it received.
+
+    A reply is the JSON of a normal answer, a whole response such as a 503, or an error to raise.
+    """
     waiting, requests = list(replies), []
 
     def handle(request: httpx.Request) -> httpx.Response:
         requests.append(request)
-        return httpx.Response(status, json=waiting.pop(0))
+        reply = waiting.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply if isinstance(reply, httpx.Response) else httpx.Response(200, json=reply)
 
     settings = GeminiSettings(_env_file=None, gemini_api_key="test-key", gemini_model="test-model")
-    return GeminiClient(settings, httpx.Client(transport=httpx.MockTransport(handle))), requests
+    client = GeminiClient(settings, httpx.Client(transport=httpx.MockTransport(handle)), sleep=lambda seconds: None)
+    return client, requests
 
 
 def model_says(*parts: dict) -> dict:
@@ -68,7 +76,70 @@ def test_blocked_or_empty_replies_end_at_the_step_limit(game: Game, data: dict):
     assert len(requests) == MAX_STEPS
 
 
-def test_a_refused_request_raises(game: Game):
-    client, _ = make_client({}, status=429)
+# --- retries ---
+
+HELLO = model_says({"text": "Hello."})
+
+
+@pytest.mark.parametrize("failure", [httpx.Response(503), httpx.Response(429), httpx.ReadTimeout("slow")])
+def test_a_temporary_failure_is_tried_again(game: Game, failure):
+    client, requests = make_client(failure, HELLO)
+    assert run_turn(game, "hello", "the prompt", client) == "Hello."
+    assert len(requests) == 2
+
+
+def test_waits_get_longer_and_then_it_gives_up(game: Game):
+    client, requests = make_client(*[httpx.Response(503) for _ in range(4)])
+    waits = []
+    client.sleep = waits.append
     with pytest.raises(httpx.HTTPStatusError):
         run_turn(game, "hello", "the prompt", client)
+    assert waits == [1, 2]
+    assert len(requests) == 3
+
+
+def test_a_wrong_key_or_bad_request_is_not_tried_again(game: Game):
+    client, requests = make_client(httpx.Response(400))
+    with pytest.raises(httpx.HTTPStatusError):
+        run_turn(game, "hello", "the prompt", client)
+    assert len(requests) == 1
+
+
+def test_the_servers_own_waiting_time_is_used(game: Game):
+    client, _ = make_client(httpx.Response(429, headers={"retry-after": "7"}), HELLO)
+    waits = []
+    client.sleep = waits.append
+    run_turn(game, "hello", "the prompt", client)
+    assert waits == [7]
+
+
+def test_a_very_long_wait_gives_up_at_once(game: Game):
+    client, requests = make_client(httpx.Response(429, headers={"retry-after": "3600"}))
+    with pytest.raises(httpx.HTTPStatusError):
+        run_turn(game, "hello", "the prompt", client)
+    assert len(requests) == 1
+
+
+# --- logging and cost ---
+
+
+def test_every_try_is_logged_and_the_key_never_is(game: Game, caplog):
+    usage = {"promptTokenCount": 1000, "candidatesTokenCount": 60, "thoughtsTokenCount": 40}
+    client, _ = make_client(httpx.Response(503), {**HELLO, "usageMetadata": usage})
+    with caplog.at_level(logging.INFO, logger="game"):
+        run_turn(game, "hello", "the prompt", client)
+    failed, worked = [record.data for record in caplog.records if record.message == "llm_call"]
+    assert (failed["outcome"], failed["retry"]) == ("HTTP 503", 0)
+    assert (worked["outcome"], worked["retry"]) == ("ok", 1)
+    assert (worked["input_tokens"], worked["output_tokens"]) == (1000, 100)
+    assert worked["cost_usd"] == pytest.approx(0.00055)  # 1000 x $0.30 + 100 x $2.50, per million
+    assert "test-key" not in str([failed, worked])
+
+
+def test_totals_add_up_over_the_game(game: Game):
+    answer = {**HELLO, "usageMetadata": {"promptTokenCount": 1000, "candidatesTokenCount": 100}}
+    client, _ = make_client(answer, answer)
+    run_turn(game, "hello", "the prompt", client)
+    run_turn(game, "hello", "the prompt", client)
+    assert (client.total_calls, client.total_tokens) == (2, 2200)
+    assert client.total_cost == pytest.approx(0.0011)

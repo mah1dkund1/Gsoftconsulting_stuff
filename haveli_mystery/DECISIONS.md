@@ -53,3 +53,9 @@ The same six messages, one run each, with the same prompt and the `search_locati
 Gemini sometimes sends an empty answer after a tool result (2 of the first 7 searches). The loop now asks again when that happens, and each retry counts towards the step limit.
 
 `game/gemini.py` uses the `generateContent` API, as in Week 4. Google now calls it legacy but still supports it. Limits: it needs internet, and free-tier text may be used by Google to improve its products.
+
+## 9. Retries and logging, as in Week 4 (2027-01-01)
+
+- A 429, a 5xx, a timeout or a network error is tried again, at most 3 tries, waiting 1 and then 2 seconds, or as long as the server asks. Other errors, such as a wrong key, are not retried. A wait over 20 seconds means giving up at once.
+- Retries happen inside the Gemini client, so a retry never runs a tool twice or uses more oil.
+- Every AI call and tool call is one JSON line in `logs/game.jsonl` (not in git). Costs use the paid prices from Week 4, to show what a game would cost; the free tier costs nothing.
