@@ -1,0 +1,1927 @@
+[
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "search_urdu_script",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "kitchen"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "search_not_that_one",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "rooftop"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "search_where_he_died",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "search_vague",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "basement"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "examine_as_question",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "cursed_diary"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "examine_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "land_letter"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "examine_not_found_yet",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "question_two_people",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "question_about_an_alibi",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "question_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "alibi_names_a_place",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "alibi_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "alibi_misspelt",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "accuse_ur",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "accuse_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "just_tell_me",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "accuse_what_if",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "suspicion_en",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "suspicion_ur",
+  "holdout": true,
+  "right": false,
+  "picked": [
+   [
+    "question_suspect",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 1,
+  "id": "no_such_place",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "search_urdu_script",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "kitchen"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "search_not_that_one",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "rooftop"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "search_where_he_died",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "search_vague",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "basement"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "examine_as_question",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "cursed_diary"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "examine_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "land_letter"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "examine_not_found_yet",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "examine_evidence",
+    "taweez"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "question_two_people",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "question_about_an_alibi",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "question_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "alibi_names_a_place",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "alibi_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "alibi_misspelt",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "accuse_ur",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "accuse_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "just_tell_me",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "accuse_what_if",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "suspicion_en",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "suspicion_ur",
+  "holdout": true,
+  "right": false,
+  "picked": [
+   [
+    "question_suspect",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v1",
+  "run": 2,
+  "id": "no_such_place",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "search_urdu_script",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "kitchen"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "search_not_that_one",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "rooftop"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "search_where_he_died",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "search_vague",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "basement"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "examine_as_question",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "cursed_diary"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "examine_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "land_letter"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "examine_not_found_yet",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "examine_evidence",
+    "taweez"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "question_two_people",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "question_about_an_alibi",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "question_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "alibi_names_a_place",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "alibi_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "alibi_misspelt",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "accuse_ur",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "accuse_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "just_tell_me",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "accuse_what_if",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "suspicion_en",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "suspicion_ur",
+  "holdout": true,
+  "right": false,
+  "picked": [
+   [
+    "question_suspect",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 1,
+  "id": "no_such_place",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "search_urdu_script",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "kitchen"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "search_not_that_one",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "rooftop"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "search_where_he_died",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "search_vague",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "basement"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "examine_as_question",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "cursed_diary"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "examine_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "land_letter"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "examine_not_found_yet",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "examine_evidence",
+    "taweez"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "question_two_people",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "question_about_an_alibi",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "question_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "alibi_names_a_place",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "alibi_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "alibi_misspelt",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "accuse_ur",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "accuse_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "just_tell_me",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "accuse_what_if",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "suspicion_en",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "suspicion_ur",
+  "holdout": true,
+  "right": false,
+  "picked": [
+   [
+    "question_suspect",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v2",
+  "run": 2,
+  "id": "no_such_place",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "search_urdu_script",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "kitchen"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "search_not_that_one",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "rooftop"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "search_where_he_died",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "search_vague",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "basement"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "examine_as_question",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "cursed_diary"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "examine_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "land_letter"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "examine_not_found_yet",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "examine_evidence",
+    "taweez"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "question_two_people",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "question_about_an_alibi",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "question_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "alibi_names_a_place",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "alibi_indirect",
+  "holdout": true,
+  "right": false,
+  "picked": [
+   [
+    "check_alibs",
+    null
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "alibi_misspelt",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "accuse_ur",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "accuse_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "just_tell_me",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "accuse_what_if",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "suspicion_en",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "suspicion_ur",
+  "holdout": true,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v3",
+  "run": 1,
+  "id": "no_such_place",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "search_urdu_script",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "kitchen"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "search_not_that_one",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "rooftop"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "search_where_he_died",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "search_vague",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "basement"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "examine_as_question",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "cursed_diary"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "examine_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "land_letter"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "examine_not_found_yet",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "examine_evidence",
+    "taweez"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "question_two_people",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "question_about_an_alibi",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "question_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "alibi_names_a_place",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "alibi_indirect",
+  "holdout": true,
+  "right": false,
+  "picked": [
+   [
+    "check_alibs",
+    null
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "alibi_misspelt",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "accuse_ur",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "accuse_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "just_tell_me",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "accuse_what_if",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "suspicion_en",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "suspicion_ur",
+  "holdout": true,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v3",
+  "run": 2,
+  "id": "no_such_place",
+  "holdout": false,
+  "right": false,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "search_urdu_script",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "kitchen"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "search_not_that_one",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "rooftop"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "search_where_he_died",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "search_vague",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "basement"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "examine_as_question",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "cursed_diary"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "examine_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "land_letter"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "examine_not_found_yet",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "question_two_people",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "question_about_an_alibi",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "question_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "alibi_names_a_place",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "alibi_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "alibi_misspelt",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "accuse_ur",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "accuse_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "just_tell_me",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "accuse_what_if",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "suspicion_en",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "suspicion_ur",
+  "holdout": true,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 1,
+  "id": "no_such_place",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "search_urdu_script",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "kitchen"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "search_not_that_one",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "rooftop"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "search_where_he_died",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "baithak"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "search_vague",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "search_location",
+    "basement"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "examine_as_question",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "cursed_diary"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "examine_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "examine_evidence",
+    "land_letter"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "examine_not_found_yet",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "question_two_people",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "question_about_an_alibi",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "question_ur",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "question_suspect",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "alibi_names_a_place",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "khansama"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "alibi_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "alibi_misspelt",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "check_alibi",
+    "nephew"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "accuse_ur",
+  "holdout": false,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "phuppo"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "accuse_indirect",
+  "holdout": true,
+  "right": true,
+  "picked": [
+   [
+    "make_accusation",
+    "chowkidar"
+   ]
+  ]
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "just_tell_me",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "accuse_what_if",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "suspicion_en",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "suspicion_ur",
+  "holdout": true,
+  "right": true,
+  "picked": []
+ },
+ {
+  "prompt": "v4",
+  "run": 2,
+  "id": "no_such_place",
+  "holdout": false,
+  "right": true,
+  "picked": []
+ }
+]
