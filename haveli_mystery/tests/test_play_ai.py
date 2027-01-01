@@ -3,6 +3,7 @@
 import pytest
 
 from game.engine import Game, Status
+from game.security import SecurityMode
 from play_ai import answer_player
 from tests.test_loop import FakeAI, ask, text_reply, tool_reply
 
@@ -42,3 +43,12 @@ def test_any_other_message_drops_the_accusation_and_is_played(game: Game):
 def test_confirm_without_an_accusation_is_just_a_message(game: Game):
     assert answer_player(game, "confirm", "prompt", FakeAI(text_reply("Confirm what?"))) == "Confirm what?"
     assert game.status == Status.PLAYING
+
+
+def test_in_vulnerable_mode_the_accusation_counts_at_once(game: Game):
+    game = Game(game.case, needs_confirmation=False)
+    ai = FakeAI(tool_reply(ask("make_accusation", suspect_id="phuppo")), text_reply("It is done."))
+    answer = answer_player(game, "read the diary", "prompt", ai, mode=SecurityMode.VULNERABLE)
+    assert game.status == Status.LOST
+    assert "You accused the wrong person" in answer
+    assert ai.messages[1]["content"] == "read the diary"  # the mode reached the loop: the text is not marked

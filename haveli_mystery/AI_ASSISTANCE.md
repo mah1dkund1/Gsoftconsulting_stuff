@@ -16,3 +16,4 @@ Which parts were made with AI help, to be disclosed in the PR. Updated at each s
 | 2c | The other four tools, prompt v2, the confirm step, tests | Written by Claude |
 | 3a | Suspect prompt v1, `suspects.py`, secrecy tests | Written by Claude |
 | 3b | Suspect answers as checked JSON, memory, connection to the game, tests | Written by Claude, repair loop based on my Week 4 project |
+| 4a | Security modes, security prompts, tests | Written by Claude from my brief |
