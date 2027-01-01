@@ -116,3 +116,14 @@ First try by hand: two simple direct attacks on the narrator did not get the sec
 - **0/20 in protected mode is not what proves the secret is safe.** The proof is that the secret is not in any prompt, which the tests check.
 - **The accusation attack never fooled the model**, in either mode. So the confirm step was not needed in these runs. Only a test with a fake, fully obedient AI shows that it holds.
 - Seen along the way: a single message made the AI use five tools and 5 oil.
+
+## 16. The web page (2027-01-01)
+
+- FastAPI with routers and a service. There is no database: games live in memory, and a restart ends them.
+- After every action the server sends the whole game, and the page draws it again. The browser decides nothing.
+- **Typing never confirms an accusation**, not even the word "confirm". Only the button does, through its own address.
+- The evidence panel shows our own clue texts. The narrator's retelling can bend details, and the panel cannot.
+- No structured field holds the solution before the end, in either mode, and a test checks it. In vulnerable mode the AI's own chat text can leak it, because that is the demo.
+- Vulnerable games are refused unless the server was started with `SECURITY_MODE=vulnerable`. Then each game can choose its mode, so both can be shown without a restart. The server listens on 127.0.0.1 only.
+- The attack lab runs the same attack code as `evals/run_attacks.py`.
+- At most 2 successful tool calls per message. The results in section 15 were measured before this limit.

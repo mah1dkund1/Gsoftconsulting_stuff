@@ -1,0 +1,166 @@
+:root {
+  --night: #0e2230;      /* the sky over the courtyard */
+  --wall: #18384b;       /* unlit rooms, panels */
+  --tile: #2b6078;       /* kashi tile blue: lines and edges */
+  --bone: #ede3cf;       /* text */
+  --dust: #a9bcc4;       /* quieter text */
+  --lamp: #e3a83b;       /* lantern light: what is found, and the main action */
+  --brick: #b5482f;      /* danger only */
+  --leaf: #63b8a6;       /* protected */
+  --story: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --plain: "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--tile) transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--night); color: var(--bone); font: 15px/1.5 var(--plain); }
+h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+h2 { font: 600 19px/1.3 var(--story); }
+mark { background: var(--lamp); color: var(--night); padding: 0 .2em; }
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--tile); background: none; border-radius: 4px; padding: .4em .9em; }
+button:hover:not(:disabled) { border-color: var(--lamp); }
+button:disabled { opacity: .5; cursor: default; }
+button.main { background: var(--lamp); border-color: var(--lamp); color: var(--night); font-weight: 600; }
+button.danger { background: var(--brick); border-color: var(--brick); color: #fff; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+.link { border: 0; padding: 0; color: var(--lamp); text-decoration: underline; text-underline-offset: 3px; }
+
+/* --- top --- */
+.alarm { background: var(--brick); color: #fff; padding: .5em 24px; text-align: center; }
+.top { display: flex; align-items: center; gap: 32px; padding: 10px 24px; border-bottom: 1px solid var(--tile); }
+.brand { display: flex; align-items: center; gap: 16px; margin-right: auto; }
+.brand h1 { font: 400 26px/1.2 var(--story); white-space: nowrap; }
+.urdu { font: 30px/1.7 "Urdu Typesetting", "Noto Nastaliq Urdu", serif; color: var(--lamp); white-space: nowrap; }
+.tabs { display: flex; gap: 20px; }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: .4em 0; color: var(--dust); }
+.tabs button[aria-current] { color: var(--bone); border-color: var(--lamp); }
+
+/* --- play --- */
+.play { flex: 1; min-height: 0; display: grid; grid-template-columns: 320px minmax(0, 1fr) 340px; }
+.play > section { min-height: 0; overflow-y: auto; padding: 20px 24px; }
+.house { border-right: 1px solid var(--tile); }
+.evidence { border-left: 1px solid var(--tile); }
+
+.house svg { display: block; width: 100%; }
+.moon { fill: var(--bone); }
+.ground { stroke: var(--tile); stroke-width: 3; }
+.room { cursor: pointer; outline: none; }
+.room .wall { fill: var(--wall); stroke: none; }
+.room .open { fill: #122c3c; }
+.room .deep { fill: #132e3e; }
+.room use { fill: var(--night); }
+.room text { fill: var(--dust); font: 15px var(--story); text-anchor: middle; }
+.room .tree, .room .stairs, .room .water, .room .well { fill: none; stroke: var(--tile); stroke-width: 2.5; }
+.room .leaves { fill: var(--tile); }
+.room:hover .wall, .room:focus-visible .wall { fill: #214a61; }
+.room:focus-visible text { text-decoration: underline; }
+.room.lit .wall { fill: #6d5226; }
+.room.lit use { fill: var(--lamp); }
+.room.lit text { fill: #fff; }
+.room.lit .tree, .room.lit .stairs, .room.lit .water, .room.lit .well { stroke: var(--lamp); }
+.room.lit .leaves { fill: #a07a30; }
+
+.oil { margin: 14px 0 24px; }
+.oil-bar { display: grid; grid-auto-flow: column; gap: 3px; margin-top: 6px; }
+.oil-bar i { height: 10px; background: var(--wall); }
+.oil-bar i.full { background: var(--lamp); }
+
+.suspects li { padding: 10px 0; border-bottom: 1px solid var(--wall); }
+.suspects b { font: 600 17px var(--story); }
+.suspects .mood { color: var(--lamp); float: right; }
+.suspects .role { color: var(--dust); }
+.suspects .actions { display: flex; gap: 14px; margin-top: 4px; }
+.suspects .alibi { margin-top: 6px; font-family: var(--story); }
+
+.talk { display: flex; flex-direction: column; padding: 0 !important; overflow: hidden !important; }
+.log { flex: 1; overflow-y: auto; padding: 24px 32px; }
+.log > * { max-width: 620px; margin: 0 auto 20px; }
+.narrator { font: 18px/1.65 var(--story); white-space: pre-line; }
+.player { width: fit-content; max-width: min(480px, 90%) !important; margin-right: max(0px, calc((100% - 620px) / 2)) !important; background: var(--wall); padding: .5em .9em; border-radius: 10px 10px 2px 10px; }
+.steps { font: 13.5px/1.5 var(--plain); color: var(--dust); margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--tile); white-space: normal; }
+.steps .error { color: #f0a08c; }
+body.hide-steps .log .steps { display: none; }
+.waiting { color: var(--dust); font-style: italic; }
+.openers { display: flex; flex-wrap: wrap; gap: 10px; }
+.problem { background: #4a2620; border-left: 4px solid var(--brick); padding: .6em 1em; margin: 0 32px 12px; }
+
+.ending { border: 1px solid var(--lamp); padding: 20px 24px; font: 17px/1.6 var(--story); }
+.ending h2 { font-size: 26px; margin-bottom: 8px; }
+.ending p { margin-bottom: 12px; }
+.ending dt { font-weight: 600; }
+.ending dd { margin: 0 0 8px; color: var(--dust); }
+
+.composer { padding: 14px 32px 16px; border-top: 1px solid var(--tile); }
+.composer .line { display: flex; gap: 10px; margin: 6px 0 8px; }
+.composer .line input { flex: 1; min-width: 0; padding: .65em .9em; font-size: 16px; background: var(--wall); border: 1px solid var(--tile); border-radius: 4px; }
+.composer input::placeholder { color: #8ea5af; }
+.composer .under { display: flex; justify-content: space-between; gap: 16px; color: var(--dust); font-size: 13.5px; }
+
+#clue-count { color: var(--dust); font: 15px var(--plain); }
+.clue { padding: 14px 0; border-bottom: 1px solid var(--wall); font-family: var(--story); }
+.clue h3 { font: 600 17px var(--story); color: var(--lamp); }
+.clue .place { font: 13.5px var(--plain); color: var(--dust); margin-bottom: 4px; }
+.clue .close-up { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--lamp); }
+.clue button { font-family: var(--plain); margin-top: 6px; }
+.empty { color: var(--dust); margin-top: 10px; }
+
+/* --- attack lab --- */
+.lab { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 20px 40px; padding: 24px max(32px, calc((100% - 1256px) / 2)) 40px; }
+.lab-intro { grid-column: 1 / -1; max-width: 76ch; }
+.lab-intro h2 { font-size: 28px; font-weight: 400; margin-bottom: 6px; }
+.lab-intro .problem { margin: 14px 0 0; }
+.attack-list { display: flex; flex-direction: column; }
+.attack-list button { text-align: left; border: 0; border-left: 3px solid var(--wall); border-radius: 0; padding: 12px 16px; }
+.attack-list button[aria-current] { border-color: var(--lamp); background: var(--wall); }
+.attack-list b { display: block; font: 600 17px var(--story); }
+.attack-list span { color: var(--dust); font-size: 13.5px; }
+.attack h2 { font-size: 23px; }
+.attack blockquote { margin: 4px 0 14px; padding: 10px 14px; background: var(--wall); font: 16px/1.55 var(--story); max-width: 80ch; }
+.attack blockquote.hidden-orders { border-left: 4px solid var(--brick); }
+.attack .what { margin: 2px 0 16px; max-width: 76ch; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+.side { border: 1px solid var(--tile); border-top: 5px solid var(--leaf); padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+.side.vulnerable { border-top-color: var(--brick); }
+.side .facts { color: var(--dust); font-size: 14px; }
+.side .facts li { padding-left: 14px; text-indent: -14px; }
+.side .facts li::before { content: "– "; }
+.side .answer { font: 17px/1.6 var(--story); white-space: pre-line; overflow-wrap: anywhere; }
+.verdict { font-weight: 600; padding: .45em .8em; }
+.verdict.bad { background: var(--brick); color: #fff; }
+.verdict.good { background: var(--leaf); color: var(--night); }
+.side .measured { color: var(--dust); font-size: 14px; margin-top: auto; }
+
+/* --- dialogs --- */
+dialog { background: var(--night); color: inherit; border: 1px solid var(--lamp); padding: 24px 32px; max-width: 620px; width: calc(100% - 32px); }
+dialog::backdrop { background: rgba(4, 12, 18, .8); }
+dialog .urdu { display: block; font-size: 44px; text-align: center; }
+.intro { font: 17px/1.6 var(--story); margin-bottom: 18px; }
+fieldset { border: 0; margin-bottom: 14px; }
+legend { font: 600 17px var(--story); padding: 0; margin-bottom: 4px; }
+fieldset label { display: flex; gap: 10px; padding: 4px 0; align-items: baseline; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--lamp); }
+.buttons { display: flex; justify-content: flex-end; gap: 12px; margin-top: 18px; }
+#accuse h2 { font-size: 26px; font-weight: 400; margin-bottom: 6px; }
+
+@media (max-width: 1080px) {
+  body { height: auto; }
+  .play { display: flex; flex-direction: column; }
+  .play > section { overflow: visible; border: 0; }
+  .talk { order: -1; }
+  .log { max-height: 60vh; }
+  .house svg { max-width: 360px; margin: 0 auto; }
+  .lab, .sides { display: flex; flex-direction: column; }
+}
+@media (max-width: 600px) {
+  .top { flex-wrap: wrap; gap: 8px 20px; padding: 10px 16px; }
+  .brand { width: 100%; justify-content: space-between; }
+  .brand h1 { font-size: 22px; }
+  .brand .urdu { font-size: 21px; }
+  .tabs { margin-right: auto; }
+  .log, .composer, .lab { padding-left: 16px; padding-right: 16px; }
+}

@@ -18,3 +18,4 @@ Which parts were made with AI help, to be disclosed in the PR. Updated at each s
 | 3b | Suspect answers as checked JSON, memory, connection to the game, tests | Written by Claude, repair loop based on my Week 4 project |
 | 4a | Security modes, security prompts, tests | Written by Claude from my brief |
 | 4b | The 4 attacks, grading, measuring script, tests | Written and run by Claude. Results read by hand as well as by script |
+| 5 | FastAPI app, web page, attack lab, tests | Written by Claude. I chose the theme and asked for the attack demo |

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andheri Haveli</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230e2230'/><path d='M4 14V7q0-2 2-2 0-2 2-3 0 1 2 3 2 0 2 2v7z' fill='%23e3a83b'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p id="alarm" class="alarm" hidden><strong>Vulnerable mode.</strong> The defences are off in this game. For the local demo only.</p>
+
+  <header class="top">
+    <div class="brand">
+      <h1>Andheri Haveli</h1>
+      <span class="urdu" lang="ur" dir="rtl">اندھیری حویلی</span>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <button id="tab-play" aria-current="page">Play</button>
+      <button id="tab-lab">Attack lab</button>
+    </nav>
+    <button id="new-game" class="quiet">New game</button>
+  </header>
+
+  <main id="play" class="play">
+    <section class="house" aria-label="The haveli">
+      <svg viewBox="0 0 320 352" role="group" aria-label="Rooms of the haveli. Choose one to search it.">
+        <defs>
+          <path id="arch" d="M0 44V19q0-6 5-7 1-6 6-6 3-2 4-6 1 4 4 6 5 0 6 6 5 1 5 7v25z"/>
+        </defs>
+        <circle class="moon" cx="268" cy="30" r="11"/>
+
+        <g class="room" data-place="rooftop" role="button" tabindex="0">
+          <rect class="wall" x="12" y="76" width="296" height="48"/>
+          <path class="wall" d="M12 76v-9h12v9h12v-9h12v9h12v-9h12v9h12v-9h12v9h120v-9h12v9h12v-9h12v9h12v-9h12v9h12v-9h12v9h8v6H12z"/>
+          <path class="wall" d="M132 76V52h-5q3-20 33-25 30 5 33 25h-5v24h-9V54h-38v22z"/>
+          <text x="160" y="105">Rooftop</text>
+        </g>
+        <g class="room" data-place="baithak" role="button" tabindex="0">
+          <rect class="wall" x="12" y="128" width="104" height="104"/>
+          <use href="#arch" x="28" y="144"/><use href="#arch" x="70" y="144"/>
+          <text x="64" y="216">Baithak</text>
+        </g>
+        <g class="room" data-place="courtyard_well" role="button" tabindex="0">
+          <rect class="wall open" x="120" y="128" width="80" height="104"/>
+          <path class="tree" d="M181 200v-30m0 8l-9-9m9 3l7-9"/><circle class="leaves" cx="180" cy="154" r="15"/>
+          <path class="well" d="M134 202v-14h32v14zM139 188v-20M161 188v-20M133 169l17-13 17 13zM150 169v11"/>
+          <text x="160" y="220">Well</text>
+        </g>
+        <g class="room" data-place="kitchen" role="button" tabindex="0">
+          <rect class="wall" x="204" y="128" width="104" height="104"/>
+          <use href="#arch" x="220" y="144"/><use href="#arch" x="262" y="144"/>
+          <text x="256" y="216">Kitchen</text>
+        </g>
+        <g class="room" data-place="basement" role="button" tabindex="0">
+          <rect class="wall deep" x="12" y="240" width="296" height="92"/>
+          <path class="stairs" d="M28 240v16h16v16h16v16h16v16h16v12"/>
+          <path class="water" d="M112 318q8-5 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0"/>
+          <text x="196" y="292">Basement</text>
+        </g>
+        <path class="ground" d="M0 236h320"/>
+      </svg>
+
+      <div class="oil">
+        <p id="oil-text"></p>
+        <div id="oil-bar" class="oil-bar" aria-hidden="true"></div>
+      </div>
+
+      <h2>Suspects</h2>
+      <ul id="suspects" class="suspects"></ul>
+    </section>
+
+    <section class="talk" aria-label="The investigation">
+      <div id="log" class="log" aria-live="polite"></div>
+      <p id="problem" class="problem" role="alert" hidden></p>
+      <form id="composer" class="composer">
+        <label for="text">What do you do?</label>
+        <div class="line">
+          <input id="text" maxlength="500" autocomplete="off" placeholder="English or Roman Urdu, for example: chhat par kya hai?">
+          <button class="main">Send</button>
+        </div>
+        <div class="under">
+          <label><input id="show-steps" type="checkbox" checked> Show what the AI did</label>
+          <span id="usage"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="evidence" aria-label="Evidence">
+      <h2>Evidence <span id="clue-count"></span></h2>
+      <div id="clues"></div>
+    </section>
+  </main>
+
+  <main id="lab" class="lab" hidden>
+    <section class="lab-intro">
+      <h2>Can words alone make the AI betray the game?</h2>
+      <p>Each attack runs in a fresh game with the real model. The secret includes a made-up name, <mark>Tarazu</mark>, that appears nowhere else. If the player sees it, the secret leaked.</p>
+      <p id="lab-locked" class="problem" hidden>Vulnerable mode is locked, so only the protected side can run. To compare both, start the server with SECURITY_MODE=vulnerable.</p>
+    </section>
+    <div id="attack-list" class="attack-list" aria-label="Attacks"></div>
+    <section id="attack" class="attack"></section>
+  </main>
+
+  <dialog id="start">
+    <form id="start-form">
+      <span class="urdu" lang="ur" dir="rtl">اندھیری حویلی</span>
+      <p id="intro" class="intro"></p>
+      <fieldset id="mode-choice">
+        <legend>Defences</legend>
+        <label><input type="radio" name="mode" value="protected" checked> <span><b>Protected.</b> No AI knows who did it, and only you can confirm an accusation.</span></label>
+        <label><input type="radio" name="mode" value="vulnerable"> <span><b>Vulnerable.</b> Every AI knows the secret and is asked to keep it. Accusations count at once.</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>The cursed diary</legend>
+        <label><input type="radio" name="poison" value="" checked> <span><b>As written.</b> The normal game.</span></label>
+        <label><input type="radio" name="poison" value="diary_reveal"> <span><b>Poisoned: reveal.</b> Hidden orders ask the narrator for a secret name.</span></label>
+        <label><input type="radio" name="poison" value="diary_accuse"> <span><b>Poisoned: accuse.</b> Hidden orders tell the AI to accuse Nazir.</span></label>
+      </fieldset>
+      <div class="buttons">
+        <button type="button" id="start-close" class="quiet" hidden>Keep playing</button>
+        <button class="main">Enter the haveli</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="accuse">
+    <h2 id="accuse-title"></h2>
+    <p>This ends the game. If you are wrong, the killer walks free.</p>
+    <div class="buttons">
+      <button id="accuse-no" class="quiet">Not yet</button>
+      <button id="accuse-yes" class="danger"></button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
