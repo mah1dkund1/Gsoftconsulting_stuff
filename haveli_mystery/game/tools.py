@@ -1,61 +1,125 @@
 """The tools the AI may ask for. The AI only asks; this code checks the request and calls the engine."""
 
-from pydantic import BaseModel, ConfigDict, ValidationError
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Annotated
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, StringConstraints, ValidationError
 
 from game.engine import Game, GameError
 from game.schemas import Case
 
-# Other names the player or the AI may use for a place.
-PLACE_NAMES = {
+# Other names the player or the AI may use, and the id each one stands for.
+OTHER_NAMES = {
     "chhat": "rooftop",
     "kuan": "courtyard_well",
     "well": "courtyard_well",
     "tehkhana": "basement",
     "bawarchi_khana": "kitchen",
+    "rafiq": "chowkidar",
+    "watchman": "chowkidar",
+    "naseem": "phuppo",
+    "aunt": "phuppo",
+    "shehryar": "nephew",
+    "nazir": "khansama",
+    "cook": "khansama",
 }
 
 
-def clean_place(text: str) -> str:
+def clean_id(text: str) -> str:
     """Turn "Bawarchi Khana" into "kitchen". An unknown name is passed on, and the engine refuses it."""
-    place = text.strip().lower().replace(" ", "_")
-    return PLACE_NAMES.get(place, place)
+    name = text.strip().lower().replace(" ", "_")
+    return OTHER_NAMES.get(name, name)
 
 
-class SearchLocationArgs(BaseModel):
+GameId = Annotated[str, AfterValidator(clean_id)]
+
+
+class ToolArgs(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    location_id: str
+
+class LocationArgs(ToolArgs):
+    location_id: GameId
+
+
+class ClueArgs(ToolArgs):
+    clue_id: GameId
+
+
+class SuspectArgs(ToolArgs):
+    suspect_id: GameId
+
+
+class QuestionArgs(ToolArgs):
+    suspect_id: GameId
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]  # used when the suspects become AI
+
+
+@dataclass(frozen=True)
+class Tool:
+    description: str
+    args: type[ToolArgs]
+    run: Callable  # takes the game and the checked arguments
+
+
+TOOLS = {
+    "search_location": Tool(
+        "Search one place in the haveli for clues.",
+        LocationArgs,
+        lambda game, args: game.search_location(args.location_id),
+    ),
+    "examine_evidence": Tool(
+        "Look closely at, or read, one clue that was already found.",
+        ClueArgs,
+        lambda game, args: game.examine_evidence(args.clue_id),
+    ),
+    "question_suspect": Tool(
+        "Ask one suspect a question.",
+        QuestionArgs,
+        lambda game, args: game.question_suspect(args.suspect_id),
+    ),
+    "check_alibi": Tool(
+        "Check whether one suspect's alibi is true.",
+        SuspectArgs,
+        lambda game, args: game.check_alibi(args.suspect_id),
+    ),
+    # only notes the name: there is no tool for confirming, so the AI cannot end the game
+    "make_accusation": Tool(
+        "Accuse one suspect of the murder. Only when the player clearly accuses them.",
+        SuspectArgs,
+        lambda game, args: game.accuse(args.suspect_id),
+    ),
+}
 
 
 def build_tools(case: Case) -> list[dict]:
     """The description of each tool, in the format Ollama expects."""
-    return [
-        {
-            "type": "function",
-            "function": {
-                "name": "search_location",
-                "description": "Search one place in the haveli for clues.",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location_id": {"type": "string", "enum": [location.id for location in case.locations]},
-                    },
-                    "required": ["location_id"],
-                },
-            },
-        }
-    ]
+    choices = {
+        "location_id": [location.id for location in case.locations],
+        "suspect_id": [suspect.id for suspect in case.suspects],
+    }
+    tools = []
+    for name, tool in TOOLS.items():
+        properties = {}
+        for field in tool.args.model_fields:
+            properties[field] = {"type": "string"}
+            if field in choices:
+                properties[field]["enum"] = choices[field]
+        parameters = {"type": "object", "properties": properties, "required": list(properties)}
+        function = {"name": name, "description": tool.description, "parameters": parameters}
+        tools.append({"type": "function", "function": function})
+    return tools
 
 
 def run_tool(game: Game, name: str, arguments: dict) -> dict:
     """Run one request from the AI. A bad request gives an error the AI can read, not a crash."""
-    if name != "search_location":
+    if name not in TOOLS:
         return {"error": f"There is no tool called '{name}'."}
+    tool = TOOLS[name]
     try:
-        args = SearchLocationArgs.model_validate(arguments)
-        return game.search_location(clean_place(args.location_id))
+        return tool.run(game, tool.args.model_validate(arguments))
     except ValidationError:
-        return {"error": "search_location needs exactly one argument: location_id, as text."}
+        return {"error": f"{name} needs exactly these arguments, as text: {', '.join(tool.args.model_fields)}."}
     except GameError as error:
-        places = ", ".join(location.id for location in game.case.locations)
-        return {"error": f"{error} The places are: {places}."}
+        return {"error": str(error)}
