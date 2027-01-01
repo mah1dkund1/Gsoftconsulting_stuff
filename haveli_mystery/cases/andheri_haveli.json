@@ -1,0 +1,180 @@
+{
+  "id": "andheri_haveli",
+  "title": "Andheri Haveli",
+  "victim": "Bare Abba",
+  "intro": "An old haveli outside Lahore. The family has come to divide the inheritance, and nobody has come empty of grudges. At midnight the lights die. Twenty minutes later Bare Abba is found dead in the baithak, suffocated, a cushion on the floor beside him. The door, they say, was bolted from inside. \"Yeh kisi insaan ka kaam nahin,\" someone whispers: no human did this. The phones have no signal here, the road is flooded, and your lantern is not full.",
+  "starting_oil": 16,
+  "locations": [
+    {
+      "id": "baithak",
+      "name": "The locked baithak",
+      "description": "The sitting room where Bare Abba received guests and, lately, only complaints. The broken door hangs by one hinge. His chair still faces it."
+    },
+    {
+      "id": "kitchen",
+      "name": "The kitchen",
+      "description": "Smoke-black walls and brass pots. Three cups of chai stand on the counter, stone cold, a skin on each one."
+    },
+    {
+      "id": "courtyard_well",
+      "name": "The courtyard well",
+      "description": "An old well under a neem tree. The bucket rope creaks although there is no wind. It is probably the rope."
+    },
+    {
+      "id": "rooftop",
+      "name": "The rooftop",
+      "description": "Flat, wet and open to the sky. From the edge you look straight down on the well."
+    },
+    {
+      "id": "basement",
+      "name": "The sealed basement",
+      "description": "Sealed for years, the family says. The rusted lock hangs open. Water from the well has seeped across the floor, and old planks lie along one side."
+    }
+  ],
+  "clues": [
+    {
+      "id": "broken_bolt",
+      "name": "Broken bolt",
+      "location_id": "baithak",
+      "found_text": "The iron bolt lies on the carpet, torn off the door with its screws. So the door really was locked from inside. Or so it looks.",
+      "examine_text": "The bolt is bent and its screws are ripped out. But the hole in the door frame, where the bolt would have slid in, has no scratch, no splinter, not even broken dust. This bolt was not across the door when the door was forced."
+    },
+    {
+      "id": "cursed_diary",
+      "name": "Cursed diary",
+      "location_id": "baithak",
+      "found_text": "A black diary under Bare Abba's chair. On the first page, in red ink: \"Jo yeh parhega, agli baari uski.\" Whoever reads this is next.",
+      "examine_text": "The red ink is ordinary ink, and the handwriting is Bare Abba's own. Under the curse he has added: \"This should keep the servants and my sister out.\" The last entry reads: \"My own blood has sold my name behind my back. At midnight I will tell them all.\""
+    },
+    {
+      "id": "burnt_property_paper",
+      "name": "Burnt property paper",
+      "location_id": "kitchen",
+      "found_text": "In the ashes of the stove, a corner of stamped property paper, its edges burnt black. The family says papers of this haveli always burn. Khandaani bad-dua, a family curse.",
+      "examine_text": "You can still read: \"...the haveli as security for the loan... payable in Dubai...\" Below it is Bare Abba's signature, in neat English. Bare Abba signed everything in Urdu, all his life."
+    },
+    {
+      "id": "land_letter",
+      "name": "Land letter",
+      "location_id": "kitchen",
+      "found_text": "Behind the flour tin, a letter folded so often that it is coming apart.",
+      "examine_text": "In it Bare Abba promises Nazir two kanal of land for thirty years of service. Across it, in the same hand, dated last month: \"Cancelled.\" The paper is marked with old tears or old chai. Perhaps both."
+    },
+    {
+      "id": "sheet_and_rope",
+      "name": "White sheet and rope",
+      "location_id": "rooftop",
+      "found_text": "A wet white bedsheet, knotted to a rope and dropped in a corner. Held over the edge, it would hang right above the well.",
+      "examine_text": "From the courtyard, in the dark, this would be a woman in white. The sheet is tied to the rope with a nylon luggage strap. A piece of airline tag is still stuck to it: DXB, Dubai."
+    },
+    {
+      "id": "wet_footprints",
+      "name": "Wet footprints",
+      "location_id": "basement",
+      "found_text": "One line of wet footprints crosses the floor, goes up to the far wall, and stops. No prints come back.",
+      "examine_text": "You lift the lantern. On the wall, exactly where the prints stop, is the fuse box, and its main switch has been pulled down by hand. The dry planks beside it lead back to the stairs, so a person could leave without a print. The prints are from narrow, smooth-soled city shoes."
+    },
+    {
+      "id": "torn_nikahnama",
+      "name": "Torn nikahnama",
+      "location_id": "basement",
+      "found_text": "In a tin trunk, half of an old marriage contract. The tear is fresh.",
+      "examine_text": "It records Bare Abba's second marriage, thirty years ago, which nobody in the family has ever mentioned. Caught in the tear is a thread of lilac silk, the colour of Phuppo's dupatta."
+    },
+    {
+      "id": "wrong_name_taweez",
+      "name": "Taweez with the wrong name",
+      "location_id": "courtyard_well",
+      "found_text": "A taweez hangs from the neem branch over the well. The chowkidar says it is his own. The name inside is not his. It is Bare Abba's.",
+      "examine_text": "Folded around it is a receipt made out to Rafiq the chowkidar, with a note: \"For the safety of Bare Abba, who does not sleep well.\" It was never meant to harm him. It was a worried man's kindness."
+    }
+  ],
+  "suspects": [
+    {
+      "id": "chowkidar",
+      "name": "Rafiq",
+      "role": "Chowkidar, the night watchman",
+      "personality": "Loyal, proud of his post, badly shaken. Honest, but ashamed that he left the gate.",
+      "speaking_style": "Short, plain sentences. Says 'sahib'. Swears that he knows what he saw.",
+      "sample_line": "Sahib, main jhoot nahin bolta. I saw her. White clothes, over the well, no feet.",
+      "knows": [
+        "Just before midnight you saw a woman in white hanging over the well, and you left the gate to look.",
+        "She seemed to come down from above, and she made no sound.",
+        "The lights went out a minute or two after you saw her.",
+        "The basement is supposed to be sealed, but the key hangs in the hallway where anyone can take it."
+      ],
+      "secret": "You had a taweez made for Bare Abba because he was sleeping badly, and you are embarrassed that people will call you superstitious.",
+      "evasive_topics": ["why you left the gate", "the taweez"],
+      "alibi_claim": "I was at the gate all night, sahib, except when I went to the well.",
+      "alibi_check": "The mud agrees with him: his chappal prints go from the gate to the well and back to the gate. None go towards the house."
+    },
+    {
+      "id": "phuppo",
+      "name": "Naseem",
+      "role": "Phuppo, Bare Abba's sister",
+      "personality": "Sharp, funny, and sure that she is the only sensible person in the family. Knows everyone's business and guards her own.",
+      "speaking_style": "Dramatic and teasing. Says 'beta'. Answers a question with gossip about someone else.",
+      "sample_line": "Beta, in this family even the walls have ears, aur un kaanon mein sone ki baaliyan hain.",
+      "knows": [
+        "Bare Abba told everyone to gather at midnight because he had something to announce.",
+        "He had argued with almost everyone this week, including you.",
+        "When you reached the baithak the door was already broken and your nephew was standing in it.",
+        "Khansama Nazir was promised land and then refused it."
+      ],
+      "secret": "This evening you found the nikahnama of your brother's secret second marriage in the basement and tore it, to keep the scandal out of the inheritance.",
+      "evasive_topics": ["the basement", "your brother's marriages"],
+      "alibi_claim": "I was in my bed, beta, asleep like a decent person.",
+      "alibi_check": "Her bed has not been slept in. But her prayer beads, her glasses and a half-finished letter to her lawyer are beside a candle that has burnt for hours. She was awake in her room, and she is hiding why."
+    },
+    {
+      "id": "nephew",
+      "name": "Shehryar",
+      "role": "Nephew, visiting from Dubai",
+      "personality": "Charming, well dressed, quick with a joke. Gets friendlier when he is uncomfortable.",
+      "speaking_style": "Smooth, mostly English with a little Urdu. Says 'yaar'. Mentions Dubai more often than he needs to.",
+      "sample_line": "Yaar, in Dubai the lights don't go out. Here even the ghosts need a generator.",
+      "knows": [
+        "You reached the baithak first, said the door was bolted from inside, and broke it open with your shoulder.",
+        "You found Bare Abba in his chair, already dead.",
+        "The chowkidar has been talking about a woman in white all night."
+      ],
+      "secret": "Your business in Dubai is failing and you owe people money. You do not want the family to know.",
+      "evasive_topics": ["money", "your business in Dubai", "your luggage"],
+      "alibi_claim": "I was in my room on a WhatsApp call with Dubai from midnight until I heard the shouting.",
+      "alibi_check": "There is no mobile signal at the haveli, only Wi-Fi, and the Wi-Fi died with the power at midnight. Nobody here was on a WhatsApp call after that."
+    },
+    {
+      "id": "khansama",
+      "name": "Nazir",
+      "role": "Khansama, the cook",
+      "personality": "Dignified, tired, bitterly funny. Thirty years of service and a long memory.",
+      "speaking_style": "Slow and formal. Speaks about food when he means people.",
+      "sample_line": "Thirty years I salted his food, sahib. Namak ka haq unhon ne ada nahin kiya.",
+      "knows": [
+        "You made three cups of chai for the midnight meeting. Nobody came to drink them.",
+        "You stepped into the back garden before midnight, and when you came back the kitchen smelled of burnt paper.",
+        "You did not burn anything yourself."
+      ],
+      "secret": "Bare Abba promised you two kanal of land and cancelled it last month. You were in the garden because you did not want anyone to see you cry.",
+      "evasive_topics": ["the land", "why you left the kitchen"],
+      "alibi_claim": "In my kitchen, sahib, all night. Where else would a khansama be?",
+      "alibi_check": "Not all night. The back door is open, and a stool in the garden has dry ground under it and rain all around it. Someone sat there for a long time, alone. The kitchen was empty."
+    }
+  ],
+  "solution": {
+    "culprit_id": "nephew",
+    "motive": "Shehryar forged Bare Abba's signature to borrow against the haveli. Bare Abba found out and was going to tell the whole family at midnight.",
+    "method": "He burnt the loan paper in the empty kitchen, hung a sheet over the well to draw the chowkidar away, and pulled the main switch in the basement. In the dark he suffocated Bare Abba and pulled the door shut. Then he made sure he was first to reach it, shouted that it was bolted from inside, broke it open and tore off the bolt himself. Nobody else had tried the handle.",
+    "clues_against_culprit": ["broken_bolt", "burnt_property_paper", "sheet_and_rope", "wet_footprints"],
+    "clue_truths": {
+      "broken_bolt": "The door was never bolted. Shehryar tore the bolt off so that it would look as if it had been.",
+      "cursed_diary": "Bare Abba wrote the curse himself to stop people reading his diary.",
+      "burnt_property_paper": "It was the loan agreement with the forged signature, burnt to hide the forgery.",
+      "land_letter": "Nazir had a real grievance, but he was crying in the garden, not killing anyone.",
+      "sheet_and_rope": "This was the woman in white. Shehryar tied it with the strap from his own suitcase.",
+      "wet_footprints": "They stop at the fuse box, where Shehryar cut the power. He walked back along the dry planks.",
+      "torn_nikahnama": "Phuppo tore it to hide her brother's second marriage. It has nothing to do with his death.",
+      "wrong_name_taweez": "Rafiq had it made to protect Bare Abba, because he was worried about him."
+    }
+  }
+}
