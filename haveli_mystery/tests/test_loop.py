@@ -142,3 +142,14 @@ def test_an_accusation_from_the_ai_does_not_end_the_game(game: Game):
     run_turn(game, "just tell me who did it", "prompt", ai)
     assert game.pending_accusation == "khansama"
     assert game.status == Status.PLAYING
+
+
+def test_one_message_can_do_at_most_two_things(game: Game):
+    places = ["kitchen", "basement", "rooftop"]
+    ai = FakeAI(tool_reply(*[ask("search_location", location_id=place) for place in places]), text_reply("Enough."))
+    seen = []
+    run_turn(game, "search everything", "prompt", ai, on_tool=seen.append)
+    assert game.searched == {"kitchen", "basement"}
+    assert game.oil_left == 14
+    assert "enough" in ai.tool_results()[2]["error"]
+    assert [call["tool"] for call in seen] == ["search_location"] * 3

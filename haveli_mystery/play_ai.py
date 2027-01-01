@@ -18,6 +18,10 @@ PROMPT_PATH = ROOT / "prompts" / "game_master" / "v2.txt"
 SUSPECT_PROMPT_PATH = ROOT / "prompts" / "suspect" / "v1.txt"
 
 
+def show_tool(call: dict) -> None:
+    print(f"  [tool] {call['tool']} {call['arguments']}")
+
+
 def answer_player(
     game: Game,
     text: str,
@@ -35,7 +39,7 @@ def answer_player(
         if text.lower() == "cancel":
             return "You lower your finger. Nobody breathes out."
 
-    reply = run_turn(game, text, system_prompt, narrator, suspects, mode)
+    reply = run_turn(game, text, system_prompt, narrator, suspects, mode, on_tool=show_tool)
     if game.status != Status.PLAYING:  # vulnerable mode only: the accusation counted without a confirm
         return f"{reply}\n\n{describe_ending(game)}"
     if game.pending_accusation:

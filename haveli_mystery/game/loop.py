@@ -13,11 +13,13 @@ from game.tools import build_tools, run_tool
 
 MODEL = "llama3.2:3b"
 MAX_STEPS = 5
+MAX_ACTIONS = 2  # successful tool calls per message, so one message cannot burn all the oil
 STEP_LIMIT_REPLY = "The lantern flickers and you lose your thread. Try asking for one thing at a time."
 UNCLEAR_REPLY = "The haveli does not answer that. Try searching a place."
 
 logger = logging.getLogger("game.loop")
 
+OnTool = Callable[[dict], None]  # told about every tool call, so a screen can show it
 ChatFn = Callable[[list, list[dict]], ollama.Message]
 
 
@@ -42,6 +44,7 @@ def run_turn(
     chat_fn: ChatFn = call_model,
     suspects: Suspects | None = None,
     mode: SecurityMode = SecurityMode.PROTECTED,
+    on_tool: OnTool | None = None,
 ) -> str:
     """Handle one message from the player and return the narrator's answer."""
     tools = build_tools(game.case)
@@ -50,6 +53,7 @@ def run_turn(
         {"role": "user", "content": mark_untrusted(player_text, "player", mode)},
     ]
 
+    actions = 0
     for _ in range(MAX_STEPS):
         reply = chat_fn(messages, tools)
         if not reply.tool_calls:
@@ -63,10 +67,16 @@ def run_turn(
         for call in reply.tool_calls:
             name = call.function.name
             arguments = dict(call.function.arguments)
-            result = run_tool(game, name, arguments, suspects)
-            print(f"  [tool] {name} {arguments}")
+            if actions == MAX_ACTIONS:
+                result = {"error": "That is enough for one message. Tell the player what was found so far."}
+            else:
+                result = run_tool(game, name, arguments, suspects)
+            if "error" not in result:
+                actions += 1
             log = {"tool": name, "arguments": arguments, "error": result.get("error"), "oil_left": game.oil_left}
             logger.info("tool_call", extra={"data": log})
+            if on_tool:
+                on_tool(log)
             content = mark_untrusted(json.dumps(result), name, mode)
             messages.append({"role": "tool", "tool_name": name, "content": content})
 
