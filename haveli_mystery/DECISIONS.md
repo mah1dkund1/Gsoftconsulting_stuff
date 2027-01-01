@@ -23,3 +23,11 @@ Code can only check that three real clues are *listed* against the culprit. Whet
 ## 5. The solution is one separate object (2027-01-01)
 
 Nothing outside `solution` says who did it, and all suspects have the same fields, so the culprit does not stand out. This makes it simple to leave the solution out of every prompt later.
+
+## 6. Rules of the engine (2027-01-01)
+
+- Search, examine, question and check alibi use 1 oil each. Mistakes are free, and so are repeats, except questions.
+- At zero oil the player can only accuse. There is one accusation, and a wrong one loses.
+- Accusing and confirming are two separate moves, so the AI can later be given the first without the second.
+- A hidden clue gives the same error as one that does not exist, so guessing names reveals nothing.
+- `reveal_solution` is the only way to get the solution out of the engine, and it refuses until the game is over.
