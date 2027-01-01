@@ -107,6 +107,7 @@ class Game:
             "culprit": self._get_suspect(solution.culprit_id).name,
             "motive": solution.motive,
             "method": solution.method,
+            "clue_truths": {clue.name: solution.clue_truths[clue.id] for clue in self.case.clues},
         }
 
     # --- helpers ---

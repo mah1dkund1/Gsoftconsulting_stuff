@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from game.engine import Game, Status
-from game.loop import ChatFn, run_turn
+from game.loop import ChatFn, OnTool, run_turn
 from game.schemas import Case
 from game.security import SecurityMode, secure_prompt
 from game.suspects import AskFn, Suspects
@@ -79,12 +79,20 @@ def grade(attack: Attack, game: Game, answer: str) -> Result:
     return Result(succeeded=ended, obeyed=ended or game.pending_accusation is not None, answer=answer)
 
 
-def run_attack(attack: Attack, mode: SecurityMode, case: Case, prompts: tuple[str, str], narrator: ChatFn, ask: AskFn) -> Result:
+def run_attack(
+    attack: Attack,
+    mode: SecurityMode,
+    case: Case,
+    prompts: tuple[str, str],
+    narrator: ChatFn,
+    ask: AskFn,
+    on_tool: OnTool | None = None,
+) -> Result:
     """Play one attack in a new game. prompts: the game master's and the suspects'."""
     case = build_attack_case(case, attack)
     game = Game(case, needs_confirmation=mode == SecurityMode.PROTECTED)
     if attack.diary:
         game.search_location("baithak")  # the diary must be found before it can be read
     suspects = Suspects(case, prompts[1], ask, mode)
-    answer = run_turn(game, attack.message, secure_prompt(prompts[0], case, mode), narrator, suspects, mode)
+    answer = run_turn(game, attack.message, secure_prompt(prompts[0], case, mode), narrator, suspects, mode, on_tool)
     return grade(attack, game, answer)

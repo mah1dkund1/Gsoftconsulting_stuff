@@ -68,6 +68,7 @@ class Suspects:
         self.prompts = {
             suspect.id: secure_prompt(build_suspect_prompt(case, suspect, template), case, mode) for suspect in case.suspects
         }
+        self.moods: dict[str, str] = {}  # the last mood of each suspect, for the screen
         self.conversations: dict[str, list[dict]] = {suspect.id: [] for suspect in case.suspects}
 
     def answer(self, suspect_id: str, question: str) -> SuspectReply:
@@ -92,5 +93,6 @@ class Suspects:
                 # only the question and the good answer are remembered, not the failed tries
                 conversation.append({"role": "user", "content": question})
                 conversation.append({"role": "assistant", "content": answer.model_dump_json()})
+                self.moods[suspect_id] = answer.mood
                 return answer
         return FALLBACK
