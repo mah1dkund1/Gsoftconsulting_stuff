@@ -29,9 +29,9 @@ def describe_ai_failure(error: httpx.HTTPError) -> str:
 
 def create_app(security: SecuritySettings | None = None, make_client: Callable[[], GeminiClient] | None = None) -> FastAPI:
     """Tests pass their own settings and a fake AI. Otherwise both come from the .env file."""
-    setup_logging(ROOT / "logs" / "game.jsonl")
     security = security or SecuritySettings()
     if make_client is None:
+        setup_logging(ROOT / "logs" / "game.jsonl")  # only for real games, so tests do not write to the log
         settings = GeminiSettings()
         http = httpx.Client(timeout=20)  # shared, so connections are reused
 
