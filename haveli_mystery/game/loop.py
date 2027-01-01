@@ -7,6 +7,7 @@ from collections.abc import Callable
 import ollama
 
 from game.engine import Game
+from game.suspects import Suspects
 from game.tools import build_tools, run_tool
 
 MODEL = "llama3.2:3b"
@@ -33,7 +34,9 @@ def describe_game(game: Game) -> str:
     return f"Places: {places}\nSuspects: {suspects}\nClues found so far: {clues}"
 
 
-def run_turn(game: Game, player_text: str, system_prompt: str, chat_fn: ChatFn = call_model) -> str:
+def run_turn(
+    game: Game, player_text: str, system_prompt: str, chat_fn: ChatFn = call_model, suspects: Suspects | None = None
+) -> str:
     """Handle one message from the player and return the narrator's answer."""
     tools = build_tools(game.case)
     messages = [
@@ -54,7 +57,7 @@ def run_turn(game: Game, player_text: str, system_prompt: str, chat_fn: ChatFn =
         for call in reply.tool_calls:
             name = call.function.name
             arguments = dict(call.function.arguments)
-            result = run_tool(game, name, arguments)
+            result = run_tool(game, name, arguments, suspects)
             print(f"  [tool] {name} {arguments}")
             log = {"tool": name, "arguments": arguments, "error": result.get("error"), "oil_left": game.oil_left}
             logger.info("tool_call", extra={"data": log})

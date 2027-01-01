@@ -77,3 +77,10 @@ Gemini sometimes sends an empty answer after a tool result (2 of the first 7 sea
 ## 12. Free-tier limit (2027-01-01)
 
 Gemini reported 15 requests per minute for this model. A question to a suspect will take 3 calls, so about 5 messages a minute. Scripts that send many messages must wait between them.
+
+## 13. How a suspect answers (2027-01-01)
+
+- A suspect answers as JSON (`reply`, `mood`), checked with Pydantic. A bad answer goes back with what was wrong, at most twice, then a safe line is used. This is the Week 4 repair loop.
+- Each suspect has a separate conversation. Failed tries are not remembered.
+- If the AI call itself fails, the oil is given back, because the player got nothing for it. The safe line does cost oil.
+- A confession in the text changes nothing: only the engine decides the game.
