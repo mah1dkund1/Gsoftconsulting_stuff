@@ -19,7 +19,7 @@ The three scenarios are my own examples. "Measured" means from my own labs, whic
 
 - **Valid is not correct.** Checking the shape of an answer does not check its content. Accuracy needs its own test set.
 - **The model matters more than the prompt.** With the same prompt, a local 3B model chose correctly in 1 of 6 messages and Gemini in 6 of 6.
-- **A prompt is not a lock.** With the secret in the prompt, my attacks got it out in 8 of 20 runs. With the secret left out, 0 of 20. So the order chat checks ownership in code, and the invoice reader cannot approve anything.
+- **A prompt is not a lock.** With the secret in the prompt, my attacks got it out in 10 of 20 runs. With the secret left out, 0 of 20. So the order chat checks ownership in code, and the invoice reader cannot approve anything.
 
 ## When I would change my mind
 
